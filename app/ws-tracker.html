@@ -141,6 +141,9 @@ tr.click[data-hi]{cursor:pointer}
 .kpi b{font-family:var(--display);font-size:32px;font-weight:300;line-height:1.1;letter-spacing:-.01em}
 .kpi span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
 [dir="rtl"] .kpi span{letter-spacing:0;font-size:12.5px}
+.exrow.editing{background:var(--warn-bg)}
+.mvact{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:640px){.exrow.mvrow{grid-template-columns:auto 1fr}.exrow.mvrow .mvact{grid-column:1/-1}}
 .exrow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--hair);cursor:pointer}
 .exrow:last-child{border-bottom:0}
 .exrow:hover{background:var(--sunk)}
@@ -342,7 +345,7 @@ const T = {
     e_total:(n,l)=>`${n} MC · ${l} product${l==1?"":"s"}`, e_recent:"Movements entered here", e_byProduct:"Entered by product", e_byProductSub:"Click a product to see every movement entered for it: who took it, when and how much. Edit or delete one line. Sales imported from the warehouse Excel are not listed here; they change with the next import.",
     e_prodSum:(i,o,w,n)=>`in ${i} MC · out ${o} MC to ${w} wholesaler${w === 1 ? "" : "s"} · ${n} entr${n === 1 ? "y" : "ies"}`, e_inOut:"In / out", e_whoTook:"Who took it", e_byShort:"Entered by", e_editLine:"Edit", e_saveLine:"Save",
     e_zeroNote:"0 removes this product from the movement.", e_alsoIn:(x)=>`This movement also has ${x}; a new date or wholesaler applies to this product only and makes it an entry of its own.`, e_lineSaved:"Updated", e_lineRemoved:"Removed", e_badDate:"Choose a date up to today.", e_badQty:"Enter a quantity of 0 or more.", e_none:"Nothing entered yet. What you save appears here and counts in every screen.",
-    e_del:"Delete", e_delConfirm:"Tap again to delete", e_deleted:"Movement deleted",
+    e_del:"Delete", e_delConfirm:"Tap again to delete", e_edit:"Edit", e_saveChanges:"Save changes", e_changesSaved:"Movement updated", e_editing:(d,k,w)=>`Editing the movement of ${d} (${k}${w ? " · " + w : ""}). Correct what is wrong, then save changes.`, e_editGone:"This movement no longer exists: it may have been deleted.", e_keepNote:(x)=>`Also in this movement and kept as it is: ${x}`, e_changedSince:"This movement was changed since you opened it. The form now shows the latest version: check it and save again.", e_enteredBy:(n)=>`Entered by ${n}`, e_editedByLbl:"Edited by (saved on this device)", e_edited:(d,n)=>`edited ${d}${n ? " by " + n : ""}`, e_showAll:(n)=>`Show all ${n}`, e_showLess:"Show the latest 40", e_deleted:"Movement deleted",
     e_importNote:"Movements entered on the Entry tab are kept separate from the workbook. If a new workbook already contains them, delete them on that tab first.", expTitle:"Export to Excel", expSub:(d)=>`Tick what you want and download one Excel file, one sheet per item. Data up to ${d}; all quantities in mastercases.`, expAll:"Select all", expNone:"Clear", expBtn:(n)=>`Download Excel · ${n} sheet${n===1?"":"s"}`, expRows:(n)=>`${n} rows`, expFile:(x)=>`File: ${x}`, expG_orders:"Orders & stock", expG_sales:"Sales", expG_offtake:"Offtake & stock counts", expG_raw:"Raw data",
     loading:"Loading…", noLedger:"No data yet. Import the Excel workbook to get started.", goData:"Data & settings", noClaude:"Open this app from its claude.ai link to load the data and log counts.",
     search:"Search wholesaler", wsTitle:"Wholesalers", wsSub:"Tap a wholesaler to count their stock. Due and never-counted come first.",
@@ -474,7 +477,7 @@ const T = {
     e_total:(n,l)=>`${n} كرتونة · ${l} صنف`, e_recent:"الحركات المُدخلة هنا", e_byProduct:"الإدخالات حسب الصنف", e_byProductSub:"اضغط على صنف لترى كل حركة أُدخلت له: من أخذه ومتى وكم. عدّل سطراً أو احذفه. المبيعات المستوردة من ملف Excel للمستودع لا تظهر هنا؛ تتغير مع الاستيراد التالي.",
     e_prodSum:(i,o,w,n)=>`وارد ${i} كرتونة · صادر ${o} كرتونة إلى ${w} ${w === 1 ? "تاجر" : "تجار"} · ${n} ${n === 1 ? "إدخال" : "إدخالات"}`, e_inOut:"وارد / صادر", e_whoTook:"من أخذه", e_byShort:"أدخلها", e_editLine:"تعديل", e_saveLine:"حفظ",
     e_zeroNote:"الصفر يحذف هذا الصنف من الحركة.", e_alsoIn:(x)=>`في هذه الحركة أيضاً ${x}؛ التاريخ أو التاجر الجديد يخص هذا الصنف فقط ويجعله إدخالاً مستقلاً.`, e_lineSaved:"تم التعديل", e_lineRemoved:"تم الحذف", e_badDate:"اختر تاريخاً حتى اليوم.", e_badQty:"أدخل كمية صفراً أو أكثر.", e_none:"لا حركات بعد. ما تحفظه يظهر هنا ويُحتسب في كل الشاشات.",
-    e_del:"حذف", e_delConfirm:"اضغط مرة أخرى للحذف", e_deleted:"تم حذف الحركة",
+    e_del:"حذف", e_delConfirm:"اضغط مرة أخرى للحذف", e_edit:"تعديل", e_saveChanges:"حفظ التعديلات", e_changesSaved:"تم تعديل الحركة", e_editing:(d,k,w)=>`تعديل حركة ${d} (${k}${w ? " · " + w : ""}). صحّح ما يلزم ثم احفظ التعديلات.`, e_editGone:"هذه الحركة لم تعد موجودة: ربما حُذفت.", e_keepNote:(x)=>`موجود أيضاً في هذه الحركة ويبقى كما هو: ${x}`, e_changedSince:"تغيّرت هذه الحركة منذ أن فتحتها. يعرض النموذج الآن آخر نسخة: راجعها واحفظ مرة أخرى.", e_enteredBy:(n)=>`أدخلها ${n}`, e_editedByLbl:"عدّلها (يُحفظ على هذا الجهاز)", e_edited:(d,n)=>`عُدّلت ${d}${n ? " بواسطة " + n : ""}`, e_showAll:(n)=>`عرض الكل (${n})`, e_showLess:"عرض آخر 40", e_deleted:"تم حذف الحركة",
     e_importNote:"الحركات المُدخلة من تبويب الإدخال تبقى منفصلة عن ملف الإكسل. إذا كان الملف الجديد يحتويها فاحذفها من هناك أولاً.", expTitle:"تصدير إلى Excel", expSub:(d)=>`اختر ما تريد وحمّل ملف Excel واحداً، ورقة لكل بند. البيانات حتى ${d}؛ كل الكميات بالكرتونة.`, expAll:"تحديد الكل", expNone:"إلغاء التحديد", expBtn:(n)=>`تنزيل Excel · ${n} ورقة`, expRows:(n)=>`${n} سطر`, expFile:(x)=>`الملف: ${x}`, expG_orders:"الطلبيات والمخزون", expG_sales:"المبيعات", expG_offtake:"التصريف والجرد", expG_raw:"البيانات الخام",
     loading:"جارٍ التحميل…", noLedger:"لا توجد بيانات بعد. استورد ملف الإكسل للبدء.", goData:"البيانات والإعدادات", noClaude:"افتح التطبيق من رابط claude.ai لتحميل البيانات وتسجيل الجرد.",
     search:"ابحث عن تاجر", wsTitle:"تجار الجملة", wsSub:"اضغط على التاجر لجرد مخزونه. يظهر المستحق ومن لم يُجرد أولاً.",
@@ -815,7 +818,7 @@ const route = () => {
   return { view, sub: subs.length ? (subs.includes(sub) ? sub : subs[0]) : null, item: LEGACY[p[0]] ? null : p[2] || null };
 };
 const go = (h) => { if (location.hash === h) render(); else location.hash = h; };
-window.addEventListener("hashchange", () => { S.form = null; S.dirty = false; S.pendingDelete = null; render(); window.scrollTo(0, 0); });
+window.addEventListener("hashchange", () => { S.form = null; S.dirty = false; S.pendingDelete = null; if (S.entry && S.entry.editId) leaveMoveEdit(); render(); window.scrollTo(0, 0); });
 
 /* ============================== shell ============================== */
 const ICONS = {
@@ -2959,11 +2962,29 @@ function entryLock(main) {
   });
   setTimeout(() => document.getElementById("ePw").focus(), 30);
 }
+// A movement as the entry form holds it: quantities per product (old and LB Warn packs as one), the stored code of
+// each product so an unchanged line keeps it, and lines the form cannot show, kept as they are.
+const moveSig = (m) => JSON.stringify([m.kind, m.date, m.ws || "", m.ref || "", m.note || "", m.lines || []]);
+function moveToEntry(m) {
+  const known = new Set(E.entrySkus.map((x) => x.id)), qty = {}, raw = {}, keep = [];
+  for (const l of m.lines || []) {
+    const pid = E.canon.get(l.sku) || l.sku, q = +l.qty;
+    if (!known.has(pid)) { keep.push(l); continue; }
+    if (!(q > 0)) continue;
+    qty[pid] = Math.round(((qty[pid] || 0) + q) * 100) / 100;
+    raw[pid] = raw[pid] === undefined ? l.sku : raw[pid] === l.sku ? l.sku : "";
+  }
+  return { kind: m.kind === "out" ? "out" : "in", date: m.date, ws: m.kind === "out" ? aliasOf(m.ws || "") : "", newWs: "", ref: m.ref || "", note: m.note || "", qty, raw, keep, editId: m.id, base: moveSig(m) };
+}
+// Leave edit mode: the new movement that was being typed before (if any) comes back.
+function leaveMoveEdit() { S.entry = S.entryDraft || null; S.entryDraft = null; }
 function viewEntry(main) {
   if (!S.entryOk) return entryLock(main);
   const st = S.entry && S.entry.kind ? S.entry : (S.entry = { kind: "in", date: todayISO(), ws: "", newWs: "", ref: "", note: "", qty: {} });
   const out = st.kind === "out";
   const names = E.wsList.map((w) => w.name).sort((a, b) => a.localeCompare(b, "ar"));
+  if (st.ws && st.ws !== "__new" && !names.includes(st.ws)) names.unshift(st.ws);
+  const editing = st.editId ? S.moves.find((m) => m.id === st.editId) || null : null;
   const groups = [];
   for (const s of E.entrySkus) { const f = flavourOf(s); let g = groups.find((x) => x.f === f); if (!g) groups.push((g = { f, items: [] })); g.items.push(s); }
   const fresh = E.entrySkus.filter((x) => x.extra && !E.skus.includes(x));
@@ -2971,6 +2992,7 @@ function viewEntry(main) {
   main.innerHTML = `
     <div class="head"><div><h2>${esc(t("entryTitle"))}</h2><p class="sub" style="max-width:75ch">${esc(t("entrySub"))}</p></div>
       <div class="seg" role="group">${["in", "out"].map((k) => `<button type="button" data-kind="${k}" aria-pressed="${k === st.kind}">${esc(t("e_" + k))}</button>`).join("")}</div></div>
+    ${st.editId ? `<div class="notice warn" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:220px">${esc(editing ? t("e_editing", fmtDate(editing.date), t(editing.kind === "out" ? "e_out_short" : "e_in_short"), editing.kind === "out" ? aliasOf(editing.ws || "") : "") : t("e_editGone"))}${editing && editing.by ? `<span class="sub2" dir="auto">${esc(t("e_enteredBy", editing.by))}</span>` : ""}${st.keep && st.keep.length ? `<span class="sub2">${esc(t("e_keepNote", st.keep.map((l) => `${l.sku} ${fmt(+l.qty)}`).join(", ")))}</span>` : ""}</span><button class="btn ghost" type="button" id="eCancelEdit">${esc(t("cancel"))}</button></div>` : ""}
     <div class="grid2" style="gap:12px">
       <div class="field"><label for="eDate">${esc(t("e_date"))}</label><input class="inp" type="date" id="eDate" value="${esc(st.date)}" max="${todayISO()}"></div>
       ${out ? `<div class="field"><label for="eWs">${esc(t("e_ws"))}</label><select class="inp" id="eWs">
@@ -2978,21 +3000,21 @@ function viewEntry(main) {
         <option value="__new">${esc(t("e_newWs"))}</option></select></div>
         ${st.ws === "__new" ? `<div class="field"><label for="eNew">${esc(t("e_newWsName"))}</label><div style="display:flex;gap:8px"><input class="inp" id="eNew" dir="auto" value="${esc(st.newWs)}"><button class="btn" type="button" id="eAddWs">${esc(t("addWsBtn"))}</button></div></div>` : ""}` : ""}
       <div class="field"><label for="eRef">${esc(t("e_ref"))}</label><input class="inp" id="eRef" value="${esc(st.ref)}"></div>
-      <div class="field"><label for="eBy">${esc(t("e_by"))}</label><input class="inp" id="eBy" dir="auto" value="${esc(S.sup || "")}"></div>
+      <div class="field"><label for="eBy">${esc(t(st.editId ? "e_editedByLbl" : "e_by"))}</label><input class="inp" id="eBy" dir="auto" value="${esc(S.sup || "")}"></div>
     </div>
     <section class="stack"><h3>${esc(t("e_products"))}</h3><p class="small muted">${esc(t("e_hint"))}${fresh.length ? " " + esc(t("e_ssofNote", fresh.length)) : ""}</p>
       <div class="panel flush">${groups.map((g) => `<div class="fgroup"><div class="fhead">${esc(flavourLabelOf(g.f))}</div>${g.items.map((s) => `
         <div class="line" data-sku="${s.id}"><div><div class="pn">${esc(skuName(s))}${s.extra ? ` <span class="chip c-acc">${esc(t("ssofTag"))}</span>` : ""}</div><div class="pa">${s.extra ? "" : esc(t("f_" + fmtOf(s)))}${skuAlt(s) ? " · " + esc(skuAlt(s)) : ""}</div></div>
           <div class="qty"><input inputmode="decimal" type="number" min="0" step="any" aria-label="${esc(skuName(s))}" data-q="${s.id}" value="${st.qty[s.id] ?? ""}"></div></div>`).join("")}</div>`).join("")}</div></section>
     <div class="field"><label for="eNote">${esc(t("e_note"))}</label><input class="inp" id="eNote" dir="auto" value="${esc(st.note)}"></div>
-    <div class="sticky-save"><span class="small ink2" id="eSum"></span><button class="btn pri big" type="button" id="eSave">${esc(t("e_save"))}</button></div>
+    <div class="sticky-save"><span class="small ink2" id="eSum"></span><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${st.editId ? `<button class="btn ghost" type="button" id="eCancelEdit2">${esc(t("cancel"))}</button>` : ""}<button class="btn pri big" type="button" id="eSave">${esc(t(st.editId ? "e_saveChanges" : "e_save"))}</button></div></div>
     ${entryByProductHTML()}
-    <section class="stack"><h3>${esc(t("e_recent"))}</h3><div class="panel flush">${moves.length ? moves.slice(0, 40).map((m) => `
-      <div class="exrow" style="cursor:default"><span class="chip ${m.kind === "out" ? "c-acc" : "c-good"}">${esc(t(m.kind === "out" ? "e_out_short" : "e_in_short"))}</span>
+    <section class="stack"><h3>${esc(t("e_recent"))}</h3><div class="panel flush">${moves.length ? (S.entryAll ? moves : moves.slice(0, 40)).map((m) => `
+      <div class="exrow mvrow${m.id === st.editId ? " editing" : ""}" style="cursor:default"><span class="chip ${m.kind === "out" ? "c-acc" : "c-good"}">${esc(t(m.kind === "out" ? "e_out_short" : "e_in_short"))}</span>
         <span><span class="name num">${esc(fmtDate(m.date))}${m.kind === "out" ? ` · <span dir="auto">${esc(aliasOf(m.ws || ""))}</span>` : ""}</span>
-          <span class="sub2">${esc(moveSummary(m))}${m.ref ? " · " + esc(m.ref) : ""}${m.by ? " · " + esc(m.by) : ""}</span></span>
-        <span style="display:flex;align-items:center;gap:10px"><b class="num">${fmt(moveTotal(m))}</b><button class="btn ghost danger" type="button" data-del="${esc(m.id)}">${esc(S.pendingDelete === m.id ? t("e_delConfirm") : t("e_del"))}</button></span></div>`).join("")
-      : `<p style="padding:16px" class="muted">${esc(t("e_none"))}</p>`}</div></section>`;
+          <span class="sub2">${esc(moveSummary(m))}${m.ref ? " · " + esc(m.ref) : ""}${m.by ? " · " + esc(m.by) : ""}${m.editedAt ? " · " + esc(t("e_edited", fmtDate(new Date(m.editedAt).toLocaleDateString("en-CA")), m.editedBy || "")) : ""}</span></span>
+        <span class="mvact"><b class="num">${fmt(moveTotal(m))}</b><button class="btn ghost" type="button" data-medit="${esc(m.id)}">${esc(t("e_edit"))}</button><button class="btn ghost danger" type="button" data-del="${esc(m.id)}">${esc(S.pendingDelete === m.id ? t("e_delConfirm") : t("e_del"))}</button></span></div>`).join("")
+      : `<p style="padding:16px" class="muted">${esc(t("e_none"))}</p>`}</div>${moves.length > 40 ? `<div><button class="btn ghost" type="button" id="eAll">${esc(S.entryAll ? t("e_showLess") : t("e_showAll", moves.length))}</button></div>` : ""}</section>`;
 
   const sum = () => { const ls = Object.values(st.qty).filter((v) => +v > 0); document.getElementById("eSum").textContent = t("e_total", fmt(ls.reduce((a, v) => a + +v, 0)), ls.length); };
   main.querySelectorAll("[data-kind]").forEach((b) => b.addEventListener("click", () => { st.kind = b.dataset.kind; render(); }));
@@ -3017,19 +3039,43 @@ function viewEntry(main) {
   main.querySelectorAll("[data-q]").forEach((i) => i.addEventListener("input", () => { const v = +i.value; if (i.value.trim() === "" || !(v > 0)) delete st.qty[i.dataset.q]; else st.qty[i.dataset.q] = Math.round(v * 100) / 100; sum(); }));
   sum();
   bindEntryByProduct(main);
+  const blankEntry = () => ({ kind: st.kind, date: todayISO(), ws: "", newWs: "", ref: "", note: "", qty: {} });
+  main.querySelectorAll("[data-medit]").forEach((b) => b.addEventListener("click", () => {
+    const m = S.moves.find((x) => x.id === b.dataset.medit); if (!m) return;
+    if (!st.editId) S.entryDraft = st;
+    S.entry = moveToEntry(m); S.pendingDelete = null; render(); window.scrollTo(0, 0);
+  }));
+  ["eCancelEdit", "eCancelEdit2"].forEach((id) => { const c = document.getElementById(id); if (c) c.addEventListener("click", () => { leaveMoveEdit(); render(); }); });
+  const all = document.getElementById("eAll"); if (all) all.addEventListener("click", () => { S.entryAll = !S.entryAll; render(); });
   main.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async () => {
     const id = b.dataset.del;
     if (S.pendingDelete !== id) { S.pendingDelete = id; b.textContent = t("e_delConfirm"); return; }
     S.pendingDelete = null;
+    if (S.entry && S.entry.editId === id) leaveMoveEdit();
     try { await S.db.doc("moves/" + id).delete(); toast(t("e_deleted")); } catch (err) { toast(t("err") + (err.code || err.message)); }
+    render();
   }));
   document.getElementById("eSave").addEventListener("click", async (e) => {
     const btn = e.currentTarget;
     const lines = Object.entries(st.qty).filter(([, q]) => +q > 0).map(([sku, qty]) => ({ sku, qty: +qty }));
-    if (!lines.length) { toast(t("e_needLines")); return; }
+    if (!lines.length && !(st.editId && (st.keep || []).some((l) => +l.qty > 0))) { toast(t("e_needLines")); return; }
     const ws = st.ws === "__new" ? (st.newWs || "").trim() : st.ws;
     if (st.kind === "out" && !ws) { toast(t("e_needWs")); return; }
     btn.disabled = true; btn.textContent = t("e_saving");
+    if (st.editId) {
+      const m = S.moves.find((x) => x.id === st.editId);
+      if (!m) { toast(t("e_editGone")); leaveMoveEdit(); render(); return; }
+      if (moveSig(m) !== st.base) { S.entry = moveToEntry(m); toast(t("e_changedSince")); render(); return; }
+      if (!st.date || st.date > todayISO()) { btn.disabled = false; btn.textContent = t("e_saveChanges"); toast(t("e_badDate")); return; }
+      const { id: _id, ...doc } = m;
+      const edLines = [...lines.map((l) => ({ sku: (st.raw && st.raw[l.sku]) || l.sku, qty: l.qty })), ...(st.keep || [])];
+      const wsOut = st.kind === "out" ? (ws === aliasOf(m.ws || "") ? m.ws : ws) : "";
+      try {
+        await S.db.doc("moves/" + m.id).set({ ...doc, kind: st.kind, date: st.date, ws: wsOut, ref: (st.ref || "").slice(0, 40), note: (st.note || "").slice(0, 200), lines: edLines, editedAt: new Date().toISOString(), editedBy: (S.sup || "").slice(0, 60) });
+        leaveMoveEdit(); toast(t("e_changesSaved")); render();
+      } catch (err) { btn.disabled = false; btn.textContent = t("e_saveChanges"); toast(t("err") + (err?.code || err?.message || err)); }
+      return;
+    }
     const id = `${st.date}-${st.kind}-${Date.now().toString(36)}`;
     try {
       await S.db.doc("moves/" + id).set({ kind: st.kind, date: st.date, ws: st.kind === "out" ? ws : "", ref: (st.ref || "").slice(0, 40), note: (st.note || "").slice(0, 200), by: (S.sup || "").slice(0, 60), lines, savedAt: new Date().toISOString() });
