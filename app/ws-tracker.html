@@ -305,6 +305,24 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .mini .v{font-size:16px;font-weight:500;line-height:1.35}
 .mini .s{font-size:12px;color:var(--ink-2);line-height:1.4}
 .pushcard a.name:hover{color:var(--accent)!important}
+/* WS history */
+.hs th,.hs td{white-space:nowrap}
+.hs .hs-st{position:sticky;inset-inline-start:0;z-index:1;background:var(--surface);min-width:210px;white-space:normal}
+.hs tr.grp td,.hs tr.grp td.hs-st{background:var(--sunk)}
+.hs td.hs-lab{color:var(--ink-2);font-size:13px}
+.hs tr.hs-off td{font-weight:600;border-bottom:1px solid var(--axis)}
+.hs tr.hs-woff td{border-bottom:1px dashed var(--axis)}
+.hs td.hs-neg{color:var(--crit);background:var(--crit-bg)}
+.hs .hs-after{border-inline-start:1px dashed var(--axis)}
+.hs th.hs-mh{text-align:center;border-inline-start:1px solid var(--axis);color:var(--ink);font-weight:600;letter-spacing:.08em}
+.hs .hs-m{background:var(--sunk);border-inline-start:1px solid var(--axis)}
+.hs.hs-wk th.hs-w,.hs.hs-wk td{min-width:60px}
+.hs .hs-cnt{color:var(--accent)}
+.hsx td{white-space:nowrap}.hsx td:first-child{white-space:normal;min-width:160px}
+.hsx a.name{color:inherit;text-decoration:none;font-weight:500}.hsx a.name:hover{text-decoration:underline}
+.hs-negt{color:var(--crit)}
+.hs-tg{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);font-weight:600}.hs-tg:hover{color:var(--accent)}.hs-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.hs-tg .caret{color:var(--accent);font-size:11px}
+.hs th.hs-mc .hs-tg{justify-content:flex-end}
 </style>
 
 <header class="top"><div class="top-in">
@@ -322,7 +340,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 /* ============================== i18n ============================== */
 const T = {
   en: {
-    brand:"WS Tracker", brandsub:"Syria · Wholesale", t_ws:"Wholesalers", t_off:"Offtake", t_an:"Analysis", t_ims:"IMS", imsTitle:"IMS · sales to wholesalers", sub_list_all:"List", sub_list_health:"Health", ws_health:"Health", h_title:"Wholesaler health", h_sub:"Every wholesaler, flavour by flavour and pack by pack: when he last bought, what was counted at his shop and when, and what needs attention. Red needs action now, orange means check the count first, yellow is to watch, grey rows are products he no longer buys.", h_export:"Export health (Excel)", hl_act:"Action needed", hl_watch:"Watch", hl_ok:"Healthy", h_actSub:"at least one urgent issue", h_watchSub:"something to keep an eye on", h_okSub:"nothing wrong found", h_linesAct:"Product lines needing action", h_linesOf:(n)=>`out of ${n} lines`, h_analysis:"Analysis", h_issue:"Issue", h_wsN:"Wholesalers", h_linesN:"Product lines", h_who:"Who", h_carry:"Wholesalers", h_stockNow:"Est. stock at shops (MC)", h_byWs:"By wholesaler", h_status:"Status", h_allStatus:"All statuses", h_allIssues:"All issues", h_allFlav:"All flavours", h_allFmt:"All pack sizes", h_issuesN:(n)=>`${n} issue${n === 1 ? "" : "s"}`, h_flavour:"Flavour", h_lastBuy:"Last bought", h_b90:"Bought last 90 days (MC)", h_stockAt:"Stock at count (MC)", h_since:"Bought since count (MC)", h_estNow:"Est. stock now (MC)", h_daysLeft:"Days left", h_issues:"What needs attention", h_fine:"OK", hh_bought:(d,n)=>`last bought ${d} (${n} days ago)`, h_counted:(d,s)=>`counted ${d}: ${s} MC at his shop`, h_homeTile:"Wholesalers needing action", h_homeSub:(n)=>`${n} to watch · see health`, h_rulesNote:(low,dead,od,due)=>`How issues are found: his selling pace counts only the days he had stock (a copied visit or a delivery not seen at the shop is left out). Out of stock = nothing left now at that pace (products bought in the last 90 days); runs out soon = under ${low} days left; not selling = no sales for ${dead}+ days, or under 10% of his stock sold; overstock = more than ${od} days of his sales (lines he has had for 45+ days); a count is overdue when the last real count is over ${due} days old. Est. stock now = last count + bought since − his pace since the count. Red needs action now, orange means check the count first, yellow is to watch, grey notes are for information.`, hk_out:"Out of stock", hk_low:"Runs out soon", hk_check:"Count check", hk_over:"Overstock", hk_uncounted:"Never counted", hk_since:"Bought since count", hk_stopped:"Stopped buying", hk_lapsed:"No recent order", hk_never:"Never counted", hk_due:"Count overdue", hd_out:"Nothing at his shop, nothing bought since", hd_low:"Under the low-stock days at his pace", hd_check:"A recent count higher than possible", hd_over:"Far more stock than he sells", hd_uncounted:"Bought but never counted at his shop", hd_since:"Stock not confirmed since the delivery", hd_stopped:"Stopped buying a product, and about to run out", hd_lapsed:"No order for a long time", hd_never:"Shop never counted", hd_due:"Last count older than two visit rounds", hi_out:(d)=>`Nothing at his shop since the count of ${d}, nothing bought since.`, hi_low:(n,s)=>`About ${n} days left (${s} MC) at his selling pace.`, hi_over:(v,d,r)=>`About ${v} MC now ≈ ${d} days of his sales (about ${r} MC a day).`, hi_uncounted:(q)=>`${q} MC bought, never counted at his shop.`, hi_since:(q,d)=>`${q} MC bought after the count of ${d}: stock not confirmed.`, hi_stopped:(p,d,n)=>`Bought ${p} MC before; nothing in the last 90 days (last ${d}, ${n} days ago), and he is out or about to run out.`, hw_lapsed:(n,d)=>`No order for ${n} days (last ${d}).`, hw_never:"His shop has never been counted.", hw_due:(n)=>`Last count ${n} days ago.`, h_stale:(d,n)=>`Movements are loaded up to ${d} (${n} days ago). Purchases after that date are not included yet, so days since the last order and estimated stock may be out of date.`, h_losing:"Products losing wholesalers", h_losingLine:(a,b)=>`${a} of the ${b} wholesalers who bought it have not bought it in 90 days`, h_moves:"Stock that could move", h_moveLine:(spare,short)=>`Spare at ${spare}. Out or low at ${short}.`, hk_zero:"Sudden zero", hk_transit:"Delivery not seen", hk_notlast:"Missed in last count", hk_dead:"Not selling", hk_push:"Restocked while full", hk_declining:"Buying less of it", hk_nosource:"Stock not from us", hk_dry:"Running dry", hk_overdue:"Order overdue", hk_decline:"Buying less", hk_copied:"Count looks copied", hk_unknown:"Stock not confirmed", hk_loaded:"Overloaded", hk_narrow:"Narrow range", hd_zero:"From a good stock to 0 with no delivery: check the count", hd_transit:"Bought, but not at his shop at the next count", hd_notlast:"Left out of his latest count", hd_dead:"Stock with no sales for weeks", hd_push:"Got more while already holding plenty", hd_declining:"Buying much less of a product, and running out", hd_nosource:"More stock than we ever delivered", hd_dry:"Half or more of what he sells is out or nearly out", hd_overdue:"Later than his usual order rhythm", hd_decline:"Buying far less than his earlier pace", hd_copied:"Latest count identical to the one before", hd_unknown:"Bought after his last count", hd_loaded:"Far more stock than he sells, overall", hd_narrow:"Depends on one product or one pack size", hi_check:(d,v,pv,pd,rec,x)=>`Count of ${d}: ${v} MC, but he had ${pv} on ${pd} and received ${rec} since: ${x} MC more than possible.`, hi_zero:(pv,pd,rate,usual)=>`Went from ${pv} MC on ${pd} to 0 with no delivery: ${rate} MC a day against his usual ${usual}. Check the count before ordering.`, hi_skipped:(d)=>`Left out of his last order on ${d}.`, hi_outEst:(v,d,r,s)=>`Counted ${v} MC on ${d}${s !== "0" ? ` and bought ${s} since` : ""}; at about ${r} MC a day it has run out.`, hi_transit:(q,d1,d2,v)=>`Bought ${q} MC on ${d1}, but the count of ${d2} shows ${v}: check the goods arrived.`, hi_notlast:(last,d,v)=>`Not counted on ${last}; last counted ${d}: ${v} MC.`, hi_dead:(v,d,n)=>`${v} MC with no sales since ${d} (${n} days).`, hi_deadSlow:(v,p,n)=>`${v} MC; only ${p}% of his stock sold in ${n} days.`, hi_push:(q,d1,d2,v,d)=>`Received ${q} MC between ${d1} and ${d2} while holding ${v} MC (≈ ${d} days of sales).`, hi_declining:(a,d,b)=>`Bought ${a} MC of it in the 90 days to ${d}, against an earlier ${b} per 90 days.`, hi_nosource0:(m)=>`Up to ${m} MC counted but never delivered by us: does he buy elsewhere?`, hi_nosource:(d,v,r)=>`First count (${d}) found ${v} MC against ${r} MC delivered: does he buy elsewhere?`, hw_overdue:(n,g)=>`No order for ${n} days; he usually orders every ${g} days.`, hw_decline:(a,d,b,s)=>`Bought ${a} MC in the 90 days to ${d}, against an earlier ${b} per 90 days; his shop sells about ${s} per 90 days.`, hw_unknown:(d,v)=>`Bought on ${d}, after his last count (${v}): stock not confirmed.`, hw_loaded:(s,d,r)=>`About ${s} MC at his shop now ≈ ${d} days of sales of the lines he has (about ${r} MC a day).`, hw_narrow:(p,n)=>`${n}% of everything he bought is ${p}.`, hw_narrowFmt:"Bought 250g or Kg before, but none in the last 90 days.", h_lastStock:"Stock at last count", h_in90:(n)=>`${n} MC in 90 days`, h_neverBought:"never bought from us", h_plusSince:(n)=>`+ ${n} MC bought since`, hl_verify:"Verify first", hl_inactive:"Inactive", h_verifySub:"urgent, but based on a doubtful count", hw_dryShare:(p,r)=>`${p}% of what he sells (about ${r} MC a day) is on products that are out or about to run out.`, hw_notReorder:(n)=>`No order for ${n} days.`, hw_unverified:"His latest count is doubtful: recount before ordering.", t_health:"WS Health", h_tlHint:"Click a product to see every purchase and every count, with the stock left after each.", h_soldRec:"Shops sold / received (MC)", h_soldRecNote:"Sold / received: between the first and the latest count at each shop. Running down = shops sell far more than they get and stock is falling; building up = they get far more than they sell.", h_state_down:"Running down", h_state_load:"Building up", h_down:"Running down at the shops", h_downLine:(o,i,s,e)=>`Shops sold ${o} MC but received ${i}; their stock fell from ${s} to ${e} MC.`, h_load:"Building up at the shops", h_loadLine:(i,o,s,e)=>`Shops received ${i} MC but sold ${o}; their stock rose from ${s} to ${e} MC.`, h_trials:"Tried once, not reordered", h_trialLine:(n)=>`${n} wholesalers bought it once and none has bought it again in 90 days.`, hk_trial:"Trial sold out", hd_trial:"A first small order has sold out", hi_trial:(q,d,n)=>`His first order of ${q} MC (${d}) has sold out: about ${n} MC would cover three weeks.`, hk_under:"Buying less than he sells", hd_under:"Orders fell while his shop keeps selling", hw_under:(a,d,b,s)=>`Bought ${a} MC in the 90 days to ${d}, against an earlier ${b} per 90 days, while his shop sells about ${s} per 90 days: he is under-supplied, not selling less.`, hk_newline:"New line not moving", hd_newline:"A big first order that is barely selling", hi_newline:(q,d,s,n)=>`First order ${q} MC on ${d}; only ${s} MC sold in ${n} days.`, hk_stuck:"Small leftovers", hd_stuck:"Small amounts not selling, grouped per wholesaler", hw_stuck:(n,s,l)=>`${n} products with a few MC not selling (${s} MC in total): ${l}.`, hk_nextconflict:"Next order doubtful", hd_nextconflict:"The next-order suggestion disagrees with his stock", hw_nextOver:(q,d)=>`Next order says ${q} MC now, but he holds about ${d} days of sales: check before selling.`, hw_nextUnder:(p)=>`${p} is out, but the next order does not say "now".`, hk_mix:"Order mix", hd_mix:"His last order went mostly to lines he had plenty of", hw_mix:(d,p,s)=>`${p}% of his order on ${d} went to products he already had plenty of, while ${s} is short.`, hk_rangegap:"Dropped long ago", hd_rangegap:"Bought before, nothing for over 6 months", hi_rangegap:(q,d)=>`Bought ${q} MC before, last on ${d}: offer it again?`, hi_late:"The delivery before only showed up at this count.", hi_checkZero:(d)=>`Either the count of ${d} missed stock, or a purchase is missing from our records.`, hi_checkLater:"Later counts agree with it: a purchase may be missing from our records.", hi_refill:(d)=>`Movements are loaded only to ${d}: he may have bought since.`, hw_unverifiedRefill:(d)=>`Movements are loaded only to ${d} and he orders often: he may have bought since. Load the latest purchases or check with him before ordering.`, hi_chronic:(n)=>`At 0 on ${n} counts in the last 60 days.`, hw_toLedger:(d)=>`(counted to ${d}, the last loaded movement)`, hw_dueReal:(d,n)=>`Last real count ${d} (${n} days ago): the visits since look copied or incomplete.`, hw_bad_frozen:(d,pd)=>`The count of ${d} repeats the count of ${pd} on almost every product: was the shop really counted?`, hw_bad_copied:(d,pd)=>`The count of ${d} is exactly the count of ${pd} plus what he bought since, so no sales at all in between: was the shop really counted?`, hw_bad_partial:(d,pd)=>`The count of ${d} covers under half the products counted on ${pd}.`, hw_narrowNever:"Buys only 50g: never bought 250g or Kg.", ev_date:"Date", ev_today:"Today", ev_bought:"Bought", ev_first:"First count", ev_count:"Stock count", ev_now:"Estimate", ev_event:"Event", ev_boughtMc:"Bought (MC)", ev_countedMc:"Counted (MC)", ev_soldMc:"Sold since last count (MC)", ev_leftMc:"Stock left (MC)", ev_perDay:(r,n)=>`≈ ${r} MC a day over ${n} days`, ev_perDayStock:(r,n,m)=>`≈ ${r} MC a day over the ${n} days he had stock (empty for the rest of the ${m} days)`, ev_sinceFirst:"since his first purchase", ev_pace:(r)=>`at about ${r} MC a day`, ev_more:"count higher than possible", ev_sum:(q,n,c,r)=>`${q} MC bought in ${n} purchases, ${c} counts, sells about ${r} MC a day when he has stock.`, ev_note:"* calculated: the last count + what he bought since (before his first count, from 0). At a count, stock left is what was counted, and sold = stock before + bought − counted.", ev_bad_frozen:"repeats the visit before", ev_bad_copied:"looks copied", ev_bad_partial:"incomplete visit", t_home:"Home", t_sales:"Sales", t_sellout:"Sell-out", t_admin:"Admin",
+    brand:"WS Tracker", brandsub:"Syria · Wholesale", t_ws:"Wholesalers", t_off:"Offtake", t_an:"Analysis", t_ims:"IMS", imsTitle:"IMS · sales to wholesalers", sub_list_all:"List", sub_list_health:"Health", ws_health:"Health", h_title:"Wholesaler health", h_sub:"Every wholesaler, flavour by flavour and pack by pack: when he last bought, what was counted at his shop and when, and what needs attention. Red needs action now, orange means check the count first, yellow is to watch, grey rows are products he no longer buys.", h_export:"Export health (Excel)", hl_act:"Action needed", hl_watch:"Watch", hl_ok:"Healthy", h_actSub:"at least one urgent issue", h_watchSub:"something to keep an eye on", h_okSub:"nothing wrong found", h_linesAct:"Product lines needing action", h_linesOf:(n)=>`out of ${n} lines`, h_analysis:"Analysis", h_issue:"Issue", h_wsN:"Wholesalers", h_linesN:"Product lines", h_who:"Who", h_carry:"Wholesalers", h_stockNow:"Est. stock at shops (MC)", h_byWs:"By wholesaler", h_status:"Status", h_allStatus:"All statuses", h_allIssues:"All issues", h_allFlav:"All flavours", h_allFmt:"All pack sizes", h_issuesN:(n)=>`${n} issue${n === 1 ? "" : "s"}`, h_flavour:"Flavour", h_lastBuy:"Last bought", h_b90:"Bought last 90 days (MC)", h_stockAt:"Stock at count (MC)", h_since:"Bought since count (MC)", h_estNow:"Est. stock now (MC)", h_daysLeft:"Days left", h_issues:"What needs attention", h_fine:"OK", hh_bought:(d,n)=>`last bought ${d} (${n} days ago)`, h_counted:(d,s)=>`counted ${d}: ${s} MC at his shop`, h_homeTile:"Wholesalers needing action", h_homeSub:(n)=>`${n} to watch · see health`, h_rulesNote:(low,dead,od,due)=>`How issues are found: his selling pace counts only the days he had stock (a copied visit or a delivery not seen at the shop is left out). Out of stock = nothing left now at that pace (products bought in the last 90 days); runs out soon = under ${low} days left; not selling = no sales for ${dead}+ days, or under 10% of his stock sold; overstock = more than ${od} days of his sales (lines he has had for 45+ days); a count is overdue when the last real count is over ${due} days old. Est. stock now = last count + bought since − his pace since the count. Red needs action now, orange means check the count first, yellow is to watch, grey notes are for information.`, hk_out:"Out of stock", hk_low:"Runs out soon", hk_check:"Count check", hk_over:"Overstock", hk_uncounted:"Never counted", hk_since:"Bought since count", hk_stopped:"Stopped buying", hk_lapsed:"No recent order", hk_never:"Never counted", hk_due:"Count overdue", hd_out:"Nothing at his shop, nothing bought since", hd_low:"Under the low-stock days at his pace", hd_check:"A recent count higher than possible", hd_over:"Far more stock than he sells", hd_uncounted:"Bought but never counted at his shop", hd_since:"Stock not confirmed since the delivery", hd_stopped:"Stopped buying a product, and about to run out", hd_lapsed:"No order for a long time", hd_never:"Shop never counted", hd_due:"Last count older than two visit rounds", hi_out:(d)=>`Nothing at his shop since the count of ${d}, nothing bought since.`, hi_low:(n,s)=>`About ${n} days left (${s} MC) at his selling pace.`, hi_over:(v,d,r)=>`About ${v} MC now ≈ ${d} days of his sales (about ${r} MC a day).`, hi_uncounted:(q)=>`${q} MC bought, never counted at his shop.`, hi_since:(q,d)=>`${q} MC bought after the count of ${d}: stock not confirmed.`, hi_stopped:(p,d,n)=>`Bought ${p} MC before; nothing in the last 90 days (last ${d}, ${n} days ago), and he is out or about to run out.`, hw_lapsed:(n,d)=>`No order for ${n} days (last ${d}).`, hw_never:"His shop has never been counted.", hw_due:(n)=>`Last count ${n} days ago.`, h_stale:(d,n)=>`Movements are loaded up to ${d} (${n} days ago). Purchases after that date are not included yet, so days since the last order and estimated stock may be out of date.`, h_losing:"Products losing wholesalers", h_losingLine:(a,b)=>`${a} of the ${b} wholesalers who bought it have not bought it in 90 days`, h_moves:"Stock that could move", h_moveLine:(spare,short)=>`Spare at ${spare}. Out or low at ${short}.`, hk_zero:"Sudden zero", hk_transit:"Delivery not seen", hk_notlast:"Missed in last count", hk_dead:"Not selling", hk_push:"Restocked while full", hk_declining:"Buying less of it", hk_nosource:"Stock not from us", hk_dry:"Running dry", hk_overdue:"Order overdue", hk_decline:"Buying less", hk_copied:"Count looks copied", hk_unknown:"Stock not confirmed", hk_loaded:"Overloaded", hk_narrow:"Narrow range", hd_zero:"From a good stock to 0 with no delivery: check the count", hd_transit:"Bought, but not at his shop at the next count", hd_notlast:"Left out of his latest count", hd_dead:"Stock with no sales for weeks", hd_push:"Got more while already holding plenty", hd_declining:"Buying much less of a product, and running out", hd_nosource:"More stock than we ever delivered", hd_dry:"Half or more of what he sells is out or nearly out", hd_overdue:"Later than his usual order rhythm", hd_decline:"Buying far less than his earlier pace", hd_copied:"Latest count identical to the one before", hd_unknown:"Bought after his last count", hd_loaded:"Far more stock than he sells, overall", hd_narrow:"Depends on one product or one pack size", hi_check:(d,v,pv,pd,rec,x)=>`Count of ${d}: ${v} MC, but he had ${pv} on ${pd} and received ${rec} since: ${x} MC more than possible.`, hi_zero:(pv,pd,rate,usual)=>`Went from ${pv} MC on ${pd} to 0 with no delivery: ${rate} MC a day against his usual ${usual}. Check the count before ordering.`, hi_skipped:(d)=>`Left out of his last order on ${d}.`, hi_outEst:(v,d,r,s)=>`Counted ${v} MC on ${d}${s !== "0" ? ` and bought ${s} since` : ""}; at about ${r} MC a day it has run out.`, hi_transit:(q,d1,d2,v)=>`Bought ${q} MC on ${d1}, but the count of ${d2} shows ${v}: check the goods arrived.`, hi_notlast:(last,d,v)=>`Not counted on ${last}; last counted ${d}: ${v} MC.`, hi_dead:(v,d,n)=>`${v} MC with no sales since ${d} (${n} days).`, hi_deadSlow:(v,p,n)=>`${v} MC; only ${p}% of his stock sold in ${n} days.`, hi_push:(q,d1,d2,v,d)=>`Received ${q} MC between ${d1} and ${d2} while holding ${v} MC (≈ ${d} days of sales).`, hi_declining:(a,d,b)=>`Bought ${a} MC of it in the 90 days to ${d}, against an earlier ${b} per 90 days.`, hi_nosource0:(m)=>`Up to ${m} MC counted but never delivered by us: does he buy elsewhere?`, hi_nosource:(d,v,r)=>`First count (${d}) found ${v} MC against ${r} MC delivered: does he buy elsewhere?`, hw_overdue:(n,g)=>`No order for ${n} days; he usually orders every ${g} days.`, hw_decline:(a,d,b,s)=>`Bought ${a} MC in the 90 days to ${d}, against an earlier ${b} per 90 days; his shop sells about ${s} per 90 days.`, hw_unknown:(d,v)=>`Bought on ${d}, after his last count (${v}): stock not confirmed.`, hw_loaded:(s,d,r)=>`About ${s} MC at his shop now ≈ ${d} days of sales of the lines he has (about ${r} MC a day).`, hw_narrow:(p,n)=>`${n}% of everything he bought is ${p}.`, hw_narrowFmt:"Bought 250g or Kg before, but none in the last 90 days.", h_lastStock:"Stock at last count", h_in90:(n)=>`${n} MC in 90 days`, h_neverBought:"never bought from us", h_plusSince:(n)=>`+ ${n} MC bought since`, hl_verify:"Verify first", hl_inactive:"Inactive", h_verifySub:"urgent, but based on a doubtful count", hw_dryShare:(p,r)=>`${p}% of what he sells (about ${r} MC a day) is on products that are out or about to run out.`, hw_notReorder:(n)=>`No order for ${n} days.`, hw_unverified:"His latest count is doubtful: recount before ordering.", h_tlHint:"Click a product to see every purchase and every count, with the stock left after each.", h_soldRec:"Shops sold / received (MC)", h_soldRecNote:"Sold / received: between the first and the latest count at each shop. Running down = shops sell far more than they get and stock is falling; building up = they get far more than they sell.", h_state_down:"Running down", h_state_load:"Building up", h_down:"Running down at the shops", h_downLine:(o,i,s,e)=>`Shops sold ${o} MC but received ${i}; their stock fell from ${s} to ${e} MC.`, h_load:"Building up at the shops", h_loadLine:(i,o,s,e)=>`Shops received ${i} MC but sold ${o}; their stock rose from ${s} to ${e} MC.`, h_trials:"Tried once, not reordered", h_trialLine:(n)=>`${n} wholesalers bought it once and none has bought it again in 90 days.`, hk_trial:"Trial sold out", hd_trial:"A first small order has sold out", hi_trial:(q,d,n)=>`His first order of ${q} MC (${d}) has sold out: about ${n} MC would cover three weeks.`, hk_under:"Buying less than he sells", hd_under:"Orders fell while his shop keeps selling", hw_under:(a,d,b,s)=>`Bought ${a} MC in the 90 days to ${d}, against an earlier ${b} per 90 days, while his shop sells about ${s} per 90 days: he is under-supplied, not selling less.`, hk_newline:"New line not moving", hd_newline:"A big first order that is barely selling", hi_newline:(q,d,s,n)=>`First order ${q} MC on ${d}; only ${s} MC sold in ${n} days.`, hk_stuck:"Small leftovers", hd_stuck:"Small amounts not selling, grouped per wholesaler", hw_stuck:(n,s,l)=>`${n} products with a few MC not selling (${s} MC in total): ${l}.`, hk_nextconflict:"Next order doubtful", hd_nextconflict:"The next-order suggestion disagrees with his stock", hw_nextOver:(q,d)=>`Next order says ${q} MC now, but he holds about ${d} days of sales: check before selling.`, hw_nextUnder:(p)=>`${p} is out, but the next order does not say "now".`, hk_mix:"Order mix", hd_mix:"His last order went mostly to lines he had plenty of", hw_mix:(d,p,s)=>`${p}% of his order on ${d} went to products he already had plenty of, while ${s} is short.`, hk_rangegap:"Dropped long ago", hd_rangegap:"Bought before, nothing for over 6 months", hi_rangegap:(q,d)=>`Bought ${q} MC before, last on ${d}: offer it again?`, hi_late:"The delivery before only showed up at this count.", hi_checkZero:(d)=>`Either the count of ${d} missed stock, or a purchase is missing from our records.`, hi_checkLater:"Later counts agree with it: a purchase may be missing from our records.", hi_refill:(d)=>`Movements are loaded only to ${d}: he may have bought since.`, hw_unverifiedRefill:(d)=>`Movements are loaded only to ${d} and he orders often: he may have bought since. Load the latest purchases or check with him before ordering.`, hi_chronic:(n)=>`At 0 on ${n} counts in the last 60 days.`, hw_toLedger:(d)=>`(counted to ${d}, the last loaded movement)`, hw_dueReal:(d,n)=>`Last real count ${d} (${n} days ago): the visits since look copied or incomplete.`, hw_bad_frozen:(d,pd)=>`The count of ${d} repeats the count of ${pd} on almost every product: was the shop really counted?`, hw_bad_copied:(d,pd)=>`The count of ${d} is exactly the count of ${pd} plus what he bought since, so no sales at all in between: was the shop really counted?`, hw_bad_partial:(d,pd)=>`The count of ${d} covers under half the products counted on ${pd}.`, hw_narrowNever:"Buys only 50g: never bought 250g or Kg.", ev_date:"Date", ev_today:"Today", ev_bought:"Bought", ev_first:"First count", ev_count:"Stock count", ev_now:"Estimate", ev_event:"Event", ev_boughtMc:"Bought (MC)", ev_countedMc:"Counted (MC)", ev_soldMc:"Sold since last count (MC)", ev_leftMc:"Stock left (MC)", ev_perDay:(r,n)=>`≈ ${r} MC a day over ${n} days`, ev_perDayStock:(r,n,m)=>`≈ ${r} MC a day over the ${n} days he had stock (empty for the rest of the ${m} days)`, ev_sinceFirst:"since his first purchase", ev_pace:(r)=>`at about ${r} MC a day`, ev_more:"count higher than possible", ev_sum:(q,n,c,r)=>`${q} MC bought in ${n} purchases, ${c} counts, sells about ${r} MC a day when he has stock.`, ev_note:"* calculated: the last count + what he bought since (before his first count, from 0). At a count, stock left is what was counted, and sold = stock before + bought − counted.", ev_bad_frozen:"repeats the visit before", ev_bad_copied:"looks copied", ev_bad_partial:"incomplete visit", t_home:"Home", t_sales:"Sales", t_sellout:"Sell-out", t_admin:"Admin",
     sub_sales_ims:"IMS", sub_sales_ws:"By wholesaler", sub_sales_product:"By product", sub_sales_matrix:"Who buys what", sub_sellout_offtake:"Offtake", sub_sellout_counts:"Stock counts",
     sub_warehouse_stock:"Stock", sub_warehouse_inbound:"Inbound", sub_warehouse_entry:"Record movements", sub_admin_export:"Export", sub_admin_data:"Data and settings",
     ws_overview:"Overview", ws_purchases:"Purchases", ws_stock:"Stock and counts", ws_next:"Next order", ws_noNext:"No order to suggest for him right now.", ws_noPurch:"No purchases yet.",
@@ -454,7 +472,7 @@ const T = {
     adjLine:(x)=>`Stock adjustments, not sales: ${x}. They are not in Outbound and are taken off On hand.`, kOnHand:"On hand (MC)", kInMoves:"Inbound movements", lastIn:"last", inMonthly:"Inbound per month by format (MC)", inLog:"Inbound log", type:"Type", ref:"Ref", allMonths:"All months", monthShown:(m)=>`Showing ${m}`
   },
   ar: {
-    brand:"متتبع تجار الجملة", brandsub:"سوريا · الجملة", t_ws:"تجار الجملة", t_off:"التصريف", t_an:"التحليل", t_ims:"IMS", imsTitle:"IMS · المبيعات للتجار", sub_list_all:"القائمة", sub_list_health:"الصحة", ws_health:"الصحة", h_title:"صحة التجار", h_sub:"كل تاجر، نكهة بنكهة وعبوة بعبوة: متى اشترى آخر مرة، وما جُرد في محله ومتى، وما يحتاج متابعة. الأحمر يحتاج إجراء الآن، والبرتقالي يعني تحقق من الجرد أولاً، والأصفر للمتابعة، والأسطر الرمادية أصناف لم يعد يشتريها.", h_export:"تصدير الصحة (Excel)", hl_act:"يحتاج إجراء", hl_watch:"للمتابعة", hl_ok:"سليم", h_actSub:"مشكلة عاجلة واحدة على الأقل", h_watchSub:"شيء يحتاج متابعة", h_okSub:"لا مشاكل", h_linesAct:"أسطر أصناف تحتاج إجراء", h_linesOf:(n)=>`من أصل ${n} سطراً`, h_analysis:"التحليل", h_issue:"المشكلة", h_wsN:"التجار", h_linesN:"أسطر الأصناف", h_who:"من", h_carry:"التجار", h_stockNow:"المخزون المقدر في المحلات (كرتونة)", h_byWs:"حسب التاجر", h_status:"الحالة", h_allStatus:"كل الحالات", h_allIssues:"كل المشاكل", h_allFlav:"كل النكهات", h_allFmt:"كل العبوات", h_issuesN:(n)=>`${n} ${n === 1 ? "مشكلة" : "مشاكل"}`, h_flavour:"النكهة", h_lastBuy:"آخر شراء", h_b90:"المشترى آخر 90 يوماً (كرتونة)", h_stockAt:"المخزون عند الجرد (كرتونة)", h_since:"المشترى بعد الجرد (كرتونة)", h_estNow:"المخزون المقدر الآن (كرتونة)", h_daysLeft:"الأيام المتبقية", h_issues:"ما يحتاج متابعة", h_fine:"سليم", hh_bought:(d,n)=>`آخر شراء ${d} (قبل ${n} يوماً)`, h_counted:(d,s)=>`جرد ${d}: ${s} كرتونة في محله`, h_homeTile:"تجار يحتاجون إجراء", h_homeSub:(n)=>`${n} للمتابعة · عرض الصحة`, h_rulesNote:(low,dead,od,due)=>`كيف تُحدَّد المشاكل: وتيرة بيعه تُحسب فقط على الأيام التي كان لديه فيها مخزون (تُستبعد الزيارة المنسوخة والتوريد الذي لم يظهر في المحل). نفد المخزون = لم يبقَ شيء الآن بهذه الوتيرة (للأصناف المشتراة في آخر 90 يوماً)؛ ينفد قريباً = أقل من ${low} أيام متبقية؛ لا يبيع = لا مبيعات منذ ${dead} يوماً أو أكثر، أو بيع أقل من 10% من مخزونه؛ مخزون زائد = أكثر من ${od} يوماً من مبيعاته (لأصناف لديه منذ 45 يوماً أو أكثر)؛ الجرد متأخر إذا مضى على آخر جرد حقيقي أكثر من ${due} يوماً. المخزون المقدر الآن = آخر جرد + ما اشتراه بعده − وتيرة بيعه منذ الجرد. الأحمر يحتاج إجراء الآن، والبرتقالي تحقق من الجرد أولاً، والأصفر للمتابعة، والرمادي للعلم.`, hk_out:"نفد المخزون", hk_low:"ينفد قريباً", hk_check:"تحقق من الجرد", hk_over:"مخزون زائد", hk_uncounted:"لم يُجرد", hk_since:"اشترى بعد الجرد", hk_stopped:"توقف عن الشراء", hk_lapsed:"لا طلبيات حديثة", hk_never:"لم يُجرد أبداً", hk_due:"الجرد متأخر", hd_out:"لا شيء في محله ولا شراء بعد الجرد", hd_low:"أقل من أيام النقص بوتيرة بيعه", hd_check:"جرد حديث أعلى مما يمكن", hd_over:"مخزون أكبر بكثير من مبيعاته", hd_uncounted:"اشتراه ولم يُجرد في محله", hd_since:"المخزون غير مؤكد بعد التوريد", hd_stopped:"توقف عن شراء صنف وهو على وشك النفاد", hd_lapsed:"لا طلبيات منذ مدة طويلة", hd_never:"لم يُجرد محله أبداً", hd_due:"آخر جرد أقدم من جولتين", hi_out:(d)=>`لا شيء في محله منذ جرد ${d}، ولا شراء بعده.`, hi_low:(n,s)=>`نحو ${n} أيام متبقية (${s} كرتونة) بوتيرة بيعه.`, hi_over:(v,d,r)=>`نحو ${v} كرتونة الآن ≈ ${d} يوماً من مبيعاته (نحو ${r} كرتونة يومياً).`, hi_uncounted:(q)=>`اشترى ${q} كرتونة ولم تُجرد في محله.`, hi_since:(q,d)=>`اشترى ${q} كرتونة بعد جرد ${d}: المخزون غير مؤكد.`, hi_stopped:(p,d,n)=>`اشترى ${p} كرتونة سابقاً؛ لا شيء في آخر 90 يوماً (آخرها ${d}، قبل ${n} يوماً)، ومخزونه نافد أو على وشك النفاد.`, hw_lapsed:(n,d)=>`لا طلبيات منذ ${n} يوماً (آخرها ${d}).`, hw_never:"لم يُجرد محله أبداً.", hw_due:(n)=>`آخر جرد قبل ${n} يوماً.`, h_stale:(d,n)=>`الحركات محمّلة حتى ${d} (قبل ${n} يوماً). المشتريات بعد هذا التاريخ غير مشمولة بعد، لذلك قد تكون أيام آخر طلبية والمخزون المقدر غير محدّثة.`, h_losing:"أصناف تخسر تجاراً", h_losingLine:(a,b)=>`${a} من ${b} تجار اشتروه لم يشتروه منذ 90 يوماً`, h_moves:"مخزون يمكن نقله", h_moveLine:(spare,short)=>`فائض لدى ${spare}. نافد أو قليل لدى ${short}.`, hk_zero:"صفر مفاجئ", hk_transit:"توريد لم يظهر", hk_notlast:"غاب عن آخر جرد", hk_dead:"لا يبيع", hk_push:"توريد مع مخزون زائد", hk_declining:"يشتري منه أقل", hk_nosource:"مخزون ليس منا", hk_dry:"ينفد كل شيء", hk_overdue:"طلبية متأخرة", hk_decline:"يشتري أقل", hk_copied:"الجرد يبدو منسوخاً", hk_unknown:"المخزون غير مؤكد", hk_loaded:"محمّل زيادة", hk_narrow:"تشكيلة ضيقة", hd_zero:"من مخزون جيد إلى صفر دون توريد: راجع الجرد", hd_transit:"اشتراه لكنه لم يظهر في الجرد التالي", hd_notlast:"لم يُجرد في آخر جرد", hd_dead:"مخزون بلا مبيعات منذ أسابيع", hd_push:"ورد له المزيد ولديه الكثير", hd_declining:"يشتري أقل بكثير من صنف وينفد منه", hd_nosource:"مخزون أكثر مما وردنا له", hd_dry:"نصف ما يبيعه أو أكثر نافد أو شبه نافد", hd_overdue:"تأخر عن إيقاع طلبياته المعتاد", hd_decline:"يشتري أقل بكثير من وتيرته السابقة", hd_copied:"آخر جرد مطابق للذي قبله", hd_unknown:"اشترى بعد آخر جرد", hd_loaded:"مخزون أكبر بكثير من مبيعاته إجمالاً", hd_narrow:"يعتمد على صنف واحد أو عبوة واحدة", hi_check:(d,v,pv,pd,rec,x)=>`جرد ${d}: ${v} كرتونة، لكن كان لديه ${pv} في ${pd} وورد له ${rec} بعدها: أي ${x} كرتونة أكثر من الممكن.`, hi_zero:(pv,pd,rate,usual)=>`من ${pv} كرتونة في ${pd} إلى صفر دون توريد: ${rate} كرتونة يومياً مقابل ${usual} عادةً. راجع الجرد قبل الطلب.`, hi_skipped:(d)=>`لم يكن في طلبيته الأخيرة في ${d}.`, hi_outEst:(v,d,r,s)=>`جُرد ${v} كرتونة في ${d}${s !== "0" ? ` واشترى ${s} بعده` : ""}؛ بوتيرة نحو ${r} كرتونة يومياً نفد.`, hi_transit:(q,d1,d2,v)=>`اشترى ${q} كرتونة في ${d1}، لكن جرد ${d2} يظهر ${v}: تأكد من وصول البضاعة.`, hi_notlast:(last,d,v)=>`لم يُجرد في ${last}؛ آخر جرد له ${d}: ${v} كرتونة.`, hi_dead:(v,d,n)=>`${v} كرتونة بلا مبيعات منذ ${d} (${n} يوماً).`, hi_deadSlow:(v,p,n)=>`${v} كرتونة؛ بيع ${p}% فقط من مخزونه في ${n} يوماً.`, hi_push:(q,d1,d2,v,d)=>`ورد له ${q} كرتونة بين ${d1} و${d2} ولديه ${v} كرتونة (≈ ${d} يوماً من المبيعات).`, hi_declining:(a,d,b)=>`اشترى منه ${a} كرتونة في التسعين يوماً حتى ${d}، مقابل ${b} لكل 90 يوماً سابقاً.`, hi_nosource0:(m)=>`جُرد حتى ${m} كرتونة لم نوردها له أبداً: هل يشتري من مكان آخر؟`, hi_nosource:(d,v,r)=>`أول جرد (${d}) وجد ${v} كرتونة مقابل ${r} موردة: هل يشتري من مكان آخر؟`, hw_overdue:(n,g)=>`لا طلبيات منذ ${n} يوماً؛ يطلب عادةً كل ${g} يوماً.`, hw_decline:(a,d,b,s)=>`اشترى ${a} كرتونة في التسعين يوماً حتى ${d}، مقابل ${b} لكل 90 يوماً سابقاً؛ ومحله يبيع نحو ${s} لكل 90 يوماً.`, hw_unknown:(d,v)=>`اشترى في ${d} بعد آخر جرد (${v}): المخزون غير مؤكد.`, hw_loaded:(s,d,r)=>`نحو ${s} كرتونة في محله الآن ≈ ${d} يوماً من مبيعات الأصناف المتوفرة لديه (نحو ${r} كرتونة يومياً).`, hw_narrow:(p,n)=>`${n}% من كل مشترياته ${p}.`, hw_narrowFmt:"اشترى 250غ أو كيلو سابقاً، لكن لا شيء في آخر 90 يوماً.", h_lastStock:"المخزون في آخر جرد", h_in90:(n)=>`${n} كرتونة في 90 يوماً`, h_neverBought:"لم يشترِه منا", h_plusSince:(n)=>`+ ${n} كرتونة اشتراها بعده`, hl_verify:"تحقق أولاً", hl_inactive:"غير نشط", h_verifySub:"عاجل، لكنه يعتمد على جرد مشكوك فيه", hw_dryShare:(p,r)=>`${p}% مما يبيعه (نحو ${r} كرتونة يومياً) على أصناف نافدة أو على وشك النفاد.`, hw_notReorder:(n)=>`لا طلبيات منذ ${n} يوماً.`, hw_unverified:"آخر جرد له مشكوك فيه: أعد الجرد قبل الطلب.", t_health:"صحة التجار", h_tlHint:"اضغط على صنف لترى كل عملية شراء وكل جرد، والمخزون المتبقي بعد كل منها.", h_soldRec:"باعت المحلات / استلمت (كرتونة)", h_soldRecNote:"باعت / استلمت: بين أول جرد وآخر جرد في كل محل. يتناقص = المحلات تبيع أكثر بكثير مما تستلم والمخزون ينخفض؛ يتراكم = تستلم أكثر بكثير مما تبيع.", h_state_down:"يتناقص", h_state_load:"يتراكم", h_down:"مخزون يتناقص في المحلات", h_downLine:(o,i,s,e)=>`باعت المحلات ${o} كرتونة واستلمت ${i}؛ انخفض مخزونها من ${s} إلى ${e} كرتونة.`, h_load:"مخزون يتراكم في المحلات", h_loadLine:(i,o,s,e)=>`استلمت المحلات ${i} كرتونة وباعت ${o}؛ ارتفع مخزونها من ${s} إلى ${e} كرتونة.`, h_trials:"جُرِّب مرة ولم يُطلب ثانية", h_trialLine:(n)=>`اشتراه ${n} تجار مرة واحدة ولم يشترِه أحد منهم ثانية خلال 90 يوماً.`, hk_trial:"نفدت التجربة", hd_trial:"نفدت طلبية أولى صغيرة", hi_trial:(q,d,n)=>`نفدت طلبيته الأولى (${q} كرتونة، ${d}): نحو ${n} كرتونة تكفي ثلاثة أسابيع.`, hk_under:"يشتري أقل مما يبيع", hd_under:"قلّت طلبياته ومحله ما زال يبيع", hw_under:(a,d,b,s)=>`اشترى ${a} كرتونة في التسعين يوماً حتى ${d}، مقابل ${b} لكل 90 يوماً سابقاً، ومحله يبيع نحو ${s} لكل 90 يوماً: مخزونه غير كافٍ، لا أن مبيعاته قلّت.`, hk_newline:"صنف جديد لا يتحرك", hd_newline:"طلبية أولى كبيرة بالكاد تُباع", hi_newline:(q,d,s,n)=>`أول طلبية ${q} كرتونة في ${d}؛ بيع ${s} كرتونة فقط خلال ${n} يوماً.`, hk_stuck:"بواقٍ صغيرة", hd_stuck:"كميات صغيرة لا تُباع، مجمّعة لكل تاجر", hw_stuck:(n,s,l)=>`${n} أصناف بكميات صغيرة لا تُباع (${s} كرتونة إجمالاً): ${l}.`, hk_nextconflict:"الطلبية القادمة مشكوك فيها", hd_nextconflict:"اقتراح الطلبية القادمة لا يتفق مع مخزونه", hw_nextOver:(q,d)=>`الطلبية القادمة تقول ${q} كرتونة الآن، لكن لديه مبيعات نحو ${d} يوماً: تحقق قبل البيع.`, hw_nextUnder:(p)=>`${p} نافد، لكن الطلبية القادمة لا تقول «الآن».`, hk_mix:"تركيبة الطلبية", hd_mix:"ذهبت معظم طلبيته الأخيرة لأصناف لديه منها الكثير", hw_mix:(d,p,s)=>`${p}% من طلبيته في ${d} ذهبت لأصناف لديه منها الكثير، بينما ${s} ناقص.`, hk_rangegap:"توقف منذ زمن", hd_rangegap:"اشتراه سابقاً، ولا شيء منذ أكثر من 6 أشهر", hi_rangegap:(q,d)=>`اشترى ${q} كرتونة سابقاً، آخرها ${d}: نعرضه عليه مجدداً؟`, hi_late:"التوريد السابق لم يظهر إلا في هذا الجرد.", hi_checkZero:(d)=>`إما أن جرد ${d} فاته مخزون، أو أن عملية شراء ناقصة من سجلاتنا.`, hi_checkLater:"الجرود اللاحقة تتفق معه: ربما عملية شراء ناقصة من سجلاتنا.", hi_refill:(d)=>`الحركات محمّلة حتى ${d} فقط: ربما اشترى بعدها.`, hw_unverifiedRefill:(d)=>`الحركات محمّلة حتى ${d} فقط وهو يطلب كثيراً: ربما اشترى بعدها. حمّل آخر المشتريات أو تحقق منه قبل الطلب.`, hi_chronic:(n)=>`صفر في ${n} جرود خلال آخر 60 يوماً.`, hw_toLedger:(d)=>`(محسوبة حتى ${d}، آخر حركة محمّلة)`, hw_dueReal:(d,n)=>`آخر جرد حقيقي ${d} (قبل ${n} يوماً): الزيارات بعده تبدو منسوخة أو ناقصة.`, hw_bad_frozen:(d,pd)=>`جرد ${d} يكرر جرد ${pd} في كل الأصناف تقريباً: هل جُرد المحل فعلاً؟`, hw_bad_copied:(d,pd)=>`جرد ${d} يساوي تماماً جرد ${pd} مضافاً إليه ما اشتراه بعده، أي لا مبيعات إطلاقاً بينهما: هل جُرد المحل فعلاً؟`, hw_bad_partial:(d,pd)=>`جرد ${d} يغطي أقل من نصف الأصناف التي جُردت في ${pd}.`, hw_narrowNever:"يشتري 50غ فقط: لم يشترِ 250غ أو كيلو أبداً.", ev_date:"التاريخ", ev_today:"اليوم", ev_bought:"شراء", ev_first:"أول جرد", ev_count:"جرد", ev_now:"تقدير", ev_event:"الحدث", ev_boughtMc:"اشترى (كرتونة)", ev_countedMc:"الجرد (كرتونة)", ev_soldMc:"باع منذ الجرد السابق (كرتونة)", ev_leftMc:"المخزون المتبقي (كرتونة)", ev_perDay:(r,n)=>`≈ ${r} كرتونة يومياً خلال ${n} يوماً`, ev_perDayStock:(r,n,m)=>`≈ ${r} كرتونة يومياً خلال ${n} يوماً كان لديه فيها مخزون (فارغ بقية الـ${m} يوماً)`, ev_sinceFirst:"منذ أول عملية شراء", ev_pace:(r)=>`بوتيرة نحو ${r} كرتونة يومياً`, ev_more:"الجرد أعلى من الممكن", ev_sum:(q,n,c,r)=>`اشترى ${q} كرتونة في ${n} عمليات، ${c} جرود، يبيع نحو ${r} كرتونة يومياً حين يتوفر لديه مخزون.`, ev_note:"* محسوب: آخر جرد + ما اشتراه بعده (قبل أول جرد، من الصفر). عند الجرد، المتبقي هو ما جُرد، والمبيع = المخزون السابق + ما اشتراه − الجرد.", ev_bad_frozen:"يكرر الزيارة السابقة", ev_bad_copied:"يبدو منسوخاً", ev_bad_partial:"زيارة ناقصة", t_home:"الرئيسية", t_sales:"المبيعات", t_sellout:"التصريف", t_admin:"الإدارة",
+    brand:"متتبع تجار الجملة", brandsub:"سوريا · الجملة", t_ws:"تجار الجملة", t_off:"التصريف", t_an:"التحليل", t_ims:"IMS", imsTitle:"IMS · المبيعات للتجار", sub_list_all:"القائمة", sub_list_health:"الصحة", ws_health:"الصحة", h_title:"صحة التجار", h_sub:"كل تاجر، نكهة بنكهة وعبوة بعبوة: متى اشترى آخر مرة، وما جُرد في محله ومتى، وما يحتاج متابعة. الأحمر يحتاج إجراء الآن، والبرتقالي يعني تحقق من الجرد أولاً، والأصفر للمتابعة، والأسطر الرمادية أصناف لم يعد يشتريها.", h_export:"تصدير الصحة (Excel)", hl_act:"يحتاج إجراء", hl_watch:"للمتابعة", hl_ok:"سليم", h_actSub:"مشكلة عاجلة واحدة على الأقل", h_watchSub:"شيء يحتاج متابعة", h_okSub:"لا مشاكل", h_linesAct:"أسطر أصناف تحتاج إجراء", h_linesOf:(n)=>`من أصل ${n} سطراً`, h_analysis:"التحليل", h_issue:"المشكلة", h_wsN:"التجار", h_linesN:"أسطر الأصناف", h_who:"من", h_carry:"التجار", h_stockNow:"المخزون المقدر في المحلات (كرتونة)", h_byWs:"حسب التاجر", h_status:"الحالة", h_allStatus:"كل الحالات", h_allIssues:"كل المشاكل", h_allFlav:"كل النكهات", h_allFmt:"كل العبوات", h_issuesN:(n)=>`${n} ${n === 1 ? "مشكلة" : "مشاكل"}`, h_flavour:"النكهة", h_lastBuy:"آخر شراء", h_b90:"المشترى آخر 90 يوماً (كرتونة)", h_stockAt:"المخزون عند الجرد (كرتونة)", h_since:"المشترى بعد الجرد (كرتونة)", h_estNow:"المخزون المقدر الآن (كرتونة)", h_daysLeft:"الأيام المتبقية", h_issues:"ما يحتاج متابعة", h_fine:"سليم", hh_bought:(d,n)=>`آخر شراء ${d} (قبل ${n} يوماً)`, h_counted:(d,s)=>`جرد ${d}: ${s} كرتونة في محله`, h_homeTile:"تجار يحتاجون إجراء", h_homeSub:(n)=>`${n} للمتابعة · عرض الصحة`, h_rulesNote:(low,dead,od,due)=>`كيف تُحدَّد المشاكل: وتيرة بيعه تُحسب فقط على الأيام التي كان لديه فيها مخزون (تُستبعد الزيارة المنسوخة والتوريد الذي لم يظهر في المحل). نفد المخزون = لم يبقَ شيء الآن بهذه الوتيرة (للأصناف المشتراة في آخر 90 يوماً)؛ ينفد قريباً = أقل من ${low} أيام متبقية؛ لا يبيع = لا مبيعات منذ ${dead} يوماً أو أكثر، أو بيع أقل من 10% من مخزونه؛ مخزون زائد = أكثر من ${od} يوماً من مبيعاته (لأصناف لديه منذ 45 يوماً أو أكثر)؛ الجرد متأخر إذا مضى على آخر جرد حقيقي أكثر من ${due} يوماً. المخزون المقدر الآن = آخر جرد + ما اشتراه بعده − وتيرة بيعه منذ الجرد. الأحمر يحتاج إجراء الآن، والبرتقالي تحقق من الجرد أولاً، والأصفر للمتابعة، والرمادي للعلم.`, hk_out:"نفد المخزون", hk_low:"ينفد قريباً", hk_check:"تحقق من الجرد", hk_over:"مخزون زائد", hk_uncounted:"لم يُجرد", hk_since:"اشترى بعد الجرد", hk_stopped:"توقف عن الشراء", hk_lapsed:"لا طلبيات حديثة", hk_never:"لم يُجرد أبداً", hk_due:"الجرد متأخر", hd_out:"لا شيء في محله ولا شراء بعد الجرد", hd_low:"أقل من أيام النقص بوتيرة بيعه", hd_check:"جرد حديث أعلى مما يمكن", hd_over:"مخزون أكبر بكثير من مبيعاته", hd_uncounted:"اشتراه ولم يُجرد في محله", hd_since:"المخزون غير مؤكد بعد التوريد", hd_stopped:"توقف عن شراء صنف وهو على وشك النفاد", hd_lapsed:"لا طلبيات منذ مدة طويلة", hd_never:"لم يُجرد محله أبداً", hd_due:"آخر جرد أقدم من جولتين", hi_out:(d)=>`لا شيء في محله منذ جرد ${d}، ولا شراء بعده.`, hi_low:(n,s)=>`نحو ${n} أيام متبقية (${s} كرتونة) بوتيرة بيعه.`, hi_over:(v,d,r)=>`نحو ${v} كرتونة الآن ≈ ${d} يوماً من مبيعاته (نحو ${r} كرتونة يومياً).`, hi_uncounted:(q)=>`اشترى ${q} كرتونة ولم تُجرد في محله.`, hi_since:(q,d)=>`اشترى ${q} كرتونة بعد جرد ${d}: المخزون غير مؤكد.`, hi_stopped:(p,d,n)=>`اشترى ${p} كرتونة سابقاً؛ لا شيء في آخر 90 يوماً (آخرها ${d}، قبل ${n} يوماً)، ومخزونه نافد أو على وشك النفاد.`, hw_lapsed:(n,d)=>`لا طلبيات منذ ${n} يوماً (آخرها ${d}).`, hw_never:"لم يُجرد محله أبداً.", hw_due:(n)=>`آخر جرد قبل ${n} يوماً.`, h_stale:(d,n)=>`الحركات محمّلة حتى ${d} (قبل ${n} يوماً). المشتريات بعد هذا التاريخ غير مشمولة بعد، لذلك قد تكون أيام آخر طلبية والمخزون المقدر غير محدّثة.`, h_losing:"أصناف تخسر تجاراً", h_losingLine:(a,b)=>`${a} من ${b} تجار اشتروه لم يشتروه منذ 90 يوماً`, h_moves:"مخزون يمكن نقله", h_moveLine:(spare,short)=>`فائض لدى ${spare}. نافد أو قليل لدى ${short}.`, hk_zero:"صفر مفاجئ", hk_transit:"توريد لم يظهر", hk_notlast:"غاب عن آخر جرد", hk_dead:"لا يبيع", hk_push:"توريد مع مخزون زائد", hk_declining:"يشتري منه أقل", hk_nosource:"مخزون ليس منا", hk_dry:"ينفد كل شيء", hk_overdue:"طلبية متأخرة", hk_decline:"يشتري أقل", hk_copied:"الجرد يبدو منسوخاً", hk_unknown:"المخزون غير مؤكد", hk_loaded:"محمّل زيادة", hk_narrow:"تشكيلة ضيقة", hd_zero:"من مخزون جيد إلى صفر دون توريد: راجع الجرد", hd_transit:"اشتراه لكنه لم يظهر في الجرد التالي", hd_notlast:"لم يُجرد في آخر جرد", hd_dead:"مخزون بلا مبيعات منذ أسابيع", hd_push:"ورد له المزيد ولديه الكثير", hd_declining:"يشتري أقل بكثير من صنف وينفد منه", hd_nosource:"مخزون أكثر مما وردنا له", hd_dry:"نصف ما يبيعه أو أكثر نافد أو شبه نافد", hd_overdue:"تأخر عن إيقاع طلبياته المعتاد", hd_decline:"يشتري أقل بكثير من وتيرته السابقة", hd_copied:"آخر جرد مطابق للذي قبله", hd_unknown:"اشترى بعد آخر جرد", hd_loaded:"مخزون أكبر بكثير من مبيعاته إجمالاً", hd_narrow:"يعتمد على صنف واحد أو عبوة واحدة", hi_check:(d,v,pv,pd,rec,x)=>`جرد ${d}: ${v} كرتونة، لكن كان لديه ${pv} في ${pd} وورد له ${rec} بعدها: أي ${x} كرتونة أكثر من الممكن.`, hi_zero:(pv,pd,rate,usual)=>`من ${pv} كرتونة في ${pd} إلى صفر دون توريد: ${rate} كرتونة يومياً مقابل ${usual} عادةً. راجع الجرد قبل الطلب.`, hi_skipped:(d)=>`لم يكن في طلبيته الأخيرة في ${d}.`, hi_outEst:(v,d,r,s)=>`جُرد ${v} كرتونة في ${d}${s !== "0" ? ` واشترى ${s} بعده` : ""}؛ بوتيرة نحو ${r} كرتونة يومياً نفد.`, hi_transit:(q,d1,d2,v)=>`اشترى ${q} كرتونة في ${d1}، لكن جرد ${d2} يظهر ${v}: تأكد من وصول البضاعة.`, hi_notlast:(last,d,v)=>`لم يُجرد في ${last}؛ آخر جرد له ${d}: ${v} كرتونة.`, hi_dead:(v,d,n)=>`${v} كرتونة بلا مبيعات منذ ${d} (${n} يوماً).`, hi_deadSlow:(v,p,n)=>`${v} كرتونة؛ بيع ${p}% فقط من مخزونه في ${n} يوماً.`, hi_push:(q,d1,d2,v,d)=>`ورد له ${q} كرتونة بين ${d1} و${d2} ولديه ${v} كرتونة (≈ ${d} يوماً من المبيعات).`, hi_declining:(a,d,b)=>`اشترى منه ${a} كرتونة في التسعين يوماً حتى ${d}، مقابل ${b} لكل 90 يوماً سابقاً.`, hi_nosource0:(m)=>`جُرد حتى ${m} كرتونة لم نوردها له أبداً: هل يشتري من مكان آخر؟`, hi_nosource:(d,v,r)=>`أول جرد (${d}) وجد ${v} كرتونة مقابل ${r} موردة: هل يشتري من مكان آخر؟`, hw_overdue:(n,g)=>`لا طلبيات منذ ${n} يوماً؛ يطلب عادةً كل ${g} يوماً.`, hw_decline:(a,d,b,s)=>`اشترى ${a} كرتونة في التسعين يوماً حتى ${d}، مقابل ${b} لكل 90 يوماً سابقاً؛ ومحله يبيع نحو ${s} لكل 90 يوماً.`, hw_unknown:(d,v)=>`اشترى في ${d} بعد آخر جرد (${v}): المخزون غير مؤكد.`, hw_loaded:(s,d,r)=>`نحو ${s} كرتونة في محله الآن ≈ ${d} يوماً من مبيعات الأصناف المتوفرة لديه (نحو ${r} كرتونة يومياً).`, hw_narrow:(p,n)=>`${n}% من كل مشترياته ${p}.`, hw_narrowFmt:"اشترى 250غ أو كيلو سابقاً، لكن لا شيء في آخر 90 يوماً.", h_lastStock:"المخزون في آخر جرد", h_in90:(n)=>`${n} كرتونة في 90 يوماً`, h_neverBought:"لم يشترِه منا", h_plusSince:(n)=>`+ ${n} كرتونة اشتراها بعده`, hl_verify:"تحقق أولاً", hl_inactive:"غير نشط", h_verifySub:"عاجل، لكنه يعتمد على جرد مشكوك فيه", hw_dryShare:(p,r)=>`${p}% مما يبيعه (نحو ${r} كرتونة يومياً) على أصناف نافدة أو على وشك النفاد.`, hw_notReorder:(n)=>`لا طلبيات منذ ${n} يوماً.`, hw_unverified:"آخر جرد له مشكوك فيه: أعد الجرد قبل الطلب.", h_tlHint:"اضغط على صنف لترى كل عملية شراء وكل جرد، والمخزون المتبقي بعد كل منها.", h_soldRec:"باعت المحلات / استلمت (كرتونة)", h_soldRecNote:"باعت / استلمت: بين أول جرد وآخر جرد في كل محل. يتناقص = المحلات تبيع أكثر بكثير مما تستلم والمخزون ينخفض؛ يتراكم = تستلم أكثر بكثير مما تبيع.", h_state_down:"يتناقص", h_state_load:"يتراكم", h_down:"مخزون يتناقص في المحلات", h_downLine:(o,i,s,e)=>`باعت المحلات ${o} كرتونة واستلمت ${i}؛ انخفض مخزونها من ${s} إلى ${e} كرتونة.`, h_load:"مخزون يتراكم في المحلات", h_loadLine:(i,o,s,e)=>`استلمت المحلات ${i} كرتونة وباعت ${o}؛ ارتفع مخزونها من ${s} إلى ${e} كرتونة.`, h_trials:"جُرِّب مرة ولم يُطلب ثانية", h_trialLine:(n)=>`اشتراه ${n} تجار مرة واحدة ولم يشترِه أحد منهم ثانية خلال 90 يوماً.`, hk_trial:"نفدت التجربة", hd_trial:"نفدت طلبية أولى صغيرة", hi_trial:(q,d,n)=>`نفدت طلبيته الأولى (${q} كرتونة، ${d}): نحو ${n} كرتونة تكفي ثلاثة أسابيع.`, hk_under:"يشتري أقل مما يبيع", hd_under:"قلّت طلبياته ومحله ما زال يبيع", hw_under:(a,d,b,s)=>`اشترى ${a} كرتونة في التسعين يوماً حتى ${d}، مقابل ${b} لكل 90 يوماً سابقاً، ومحله يبيع نحو ${s} لكل 90 يوماً: مخزونه غير كافٍ، لا أن مبيعاته قلّت.`, hk_newline:"صنف جديد لا يتحرك", hd_newline:"طلبية أولى كبيرة بالكاد تُباع", hi_newline:(q,d,s,n)=>`أول طلبية ${q} كرتونة في ${d}؛ بيع ${s} كرتونة فقط خلال ${n} يوماً.`, hk_stuck:"بواقٍ صغيرة", hd_stuck:"كميات صغيرة لا تُباع، مجمّعة لكل تاجر", hw_stuck:(n,s,l)=>`${n} أصناف بكميات صغيرة لا تُباع (${s} كرتونة إجمالاً): ${l}.`, hk_nextconflict:"الطلبية القادمة مشكوك فيها", hd_nextconflict:"اقتراح الطلبية القادمة لا يتفق مع مخزونه", hw_nextOver:(q,d)=>`الطلبية القادمة تقول ${q} كرتونة الآن، لكن لديه مبيعات نحو ${d} يوماً: تحقق قبل البيع.`, hw_nextUnder:(p)=>`${p} نافد، لكن الطلبية القادمة لا تقول «الآن».`, hk_mix:"تركيبة الطلبية", hd_mix:"ذهبت معظم طلبيته الأخيرة لأصناف لديه منها الكثير", hw_mix:(d,p,s)=>`${p}% من طلبيته في ${d} ذهبت لأصناف لديه منها الكثير، بينما ${s} ناقص.`, hk_rangegap:"توقف منذ زمن", hd_rangegap:"اشتراه سابقاً، ولا شيء منذ أكثر من 6 أشهر", hi_rangegap:(q,d)=>`اشترى ${q} كرتونة سابقاً، آخرها ${d}: نعرضه عليه مجدداً؟`, hi_late:"التوريد السابق لم يظهر إلا في هذا الجرد.", hi_checkZero:(d)=>`إما أن جرد ${d} فاته مخزون، أو أن عملية شراء ناقصة من سجلاتنا.`, hi_checkLater:"الجرود اللاحقة تتفق معه: ربما عملية شراء ناقصة من سجلاتنا.", hi_refill:(d)=>`الحركات محمّلة حتى ${d} فقط: ربما اشترى بعدها.`, hw_unverifiedRefill:(d)=>`الحركات محمّلة حتى ${d} فقط وهو يطلب كثيراً: ربما اشترى بعدها. حمّل آخر المشتريات أو تحقق منه قبل الطلب.`, hi_chronic:(n)=>`صفر في ${n} جرود خلال آخر 60 يوماً.`, hw_toLedger:(d)=>`(محسوبة حتى ${d}، آخر حركة محمّلة)`, hw_dueReal:(d,n)=>`آخر جرد حقيقي ${d} (قبل ${n} يوماً): الزيارات بعده تبدو منسوخة أو ناقصة.`, hw_bad_frozen:(d,pd)=>`جرد ${d} يكرر جرد ${pd} في كل الأصناف تقريباً: هل جُرد المحل فعلاً؟`, hw_bad_copied:(d,pd)=>`جرد ${d} يساوي تماماً جرد ${pd} مضافاً إليه ما اشتراه بعده، أي لا مبيعات إطلاقاً بينهما: هل جُرد المحل فعلاً؟`, hw_bad_partial:(d,pd)=>`جرد ${d} يغطي أقل من نصف الأصناف التي جُردت في ${pd}.`, hw_narrowNever:"يشتري 50غ فقط: لم يشترِ 250غ أو كيلو أبداً.", ev_date:"التاريخ", ev_today:"اليوم", ev_bought:"شراء", ev_first:"أول جرد", ev_count:"جرد", ev_now:"تقدير", ev_event:"الحدث", ev_boughtMc:"اشترى (كرتونة)", ev_countedMc:"الجرد (كرتونة)", ev_soldMc:"باع منذ الجرد السابق (كرتونة)", ev_leftMc:"المخزون المتبقي (كرتونة)", ev_perDay:(r,n)=>`≈ ${r} كرتونة يومياً خلال ${n} يوماً`, ev_perDayStock:(r,n,m)=>`≈ ${r} كرتونة يومياً خلال ${n} يوماً كان لديه فيها مخزون (فارغ بقية الـ${m} يوماً)`, ev_sinceFirst:"منذ أول عملية شراء", ev_pace:(r)=>`بوتيرة نحو ${r} كرتونة يومياً`, ev_more:"الجرد أعلى من الممكن", ev_sum:(q,n,c,r)=>`اشترى ${q} كرتونة في ${n} عمليات، ${c} جرود، يبيع نحو ${r} كرتونة يومياً حين يتوفر لديه مخزون.`, ev_note:"* محسوب: آخر جرد + ما اشتراه بعده (قبل أول جرد، من الصفر). عند الجرد، المتبقي هو ما جُرد، والمبيع = المخزون السابق + ما اشتراه − الجرد.", ev_bad_frozen:"يكرر الزيارة السابقة", ev_bad_copied:"يبدو منسوخاً", ev_bad_partial:"زيارة ناقصة", t_home:"الرئيسية", t_sales:"المبيعات", t_sellout:"التصريف", t_admin:"الإدارة",
     sub_sales_ims:"IMS", sub_sales_ws:"حسب التاجر", sub_sales_product:"حسب الصنف", sub_sales_matrix:"من يشتري ماذا", sub_sellout_offtake:"التصريف", sub_sellout_counts:"الجرد",
     sub_warehouse_stock:"المخزون", sub_warehouse_inbound:"الوارد", sub_warehouse_entry:"تسجيل الحركات", sub_admin_export:"التصدير", sub_admin_data:"البيانات والإعدادات",
     ws_overview:"نظرة عامة", ws_purchases:"المشتريات", ws_stock:"المخزون والجرد", ws_next:"الطلبية القادمة", ws_noNext:"لا طلبية مقترحة له الآن.", ws_noPurch:"لا مشتريات بعد.",
@@ -586,6 +604,47 @@ const T = {
     adjLine:(x)=>`تعديلات مخزون وليست مبيعات: ${x}. لا تدخل في الصادر وتُخصم من المتوفر.`, kOnHand:"المتوفر (كرتونة)", kInMoves:"حركات الوارد", lastIn:"آخرها", inMonthly:"الوارد الشهري حسب العبوة (كرتونة)", inLog:"سجل الوارد", type:"النوع", ref:"المرجع", allMonths:"كل الأشهر", monthShown:(m)=>`عرض ${m}`
   }
 };
+// WS history tab
+Object.assign(T.en, {
+  t_hist:"WS History", hs_title:"Wholesaler history: bought & stock", hs_sub:"Each wholesaler today, then month by month and week by week: what he bought from us, the stock counted at his shop, and what he sold to the market. Tap a wholesaler to open his months.",
+  hs_allProd:"All products", hs_lastBuy:"Last bought", hs_mtd:"Bought this month (MC)", hs_lastCount:"Last count", hs_stock:"Stock at last count (MC)", hs_since:"Bought since count (MC)", hs_offM:"Offtake per month (MC)", hs_cover:"Months of stock", hs_checks:"Checks",
+  hs_kCounted:"Wholesalers counted", hs_kStock:"Stock at shops, last counts (MC)", hs_kOff:(m)=>`Sold to the market in ${m} (MC)`, hs_kChecks:"Negative months to check (last 3)",
+  hs_dlAll:"Download all (Excel)", hs_dlOne:"Download (Excel)", hs_back:"← All wholesalers", hs_lastN:(n)=>`Last ${n} months`, hs_allM:"All months", hs_wsPage:"His page", hs_line:"MC",
+  hs_expAll:"Expand all weeks", hs_colAll:"Collapse all weeks", hs_tgOpen:"Show the weeks", hs_tgClose:"Show only the month total", hs_tgHint:"Tap a month to open or close its weeks. The Excel download opens the same way, with + / − above the columns.", hs_total:"Total", hs_wk:(n)=>`W${n}`,
+  hs_block:"All products", hs_boughtAll:"Bought – all products", hs_countedAll:"Stock counted – all products",
+  hs_wBought:"Bought – by week", hs_wStock:"Stock count – by week", hs_wOff:"Offtake since last count",
+  hs_open:"Opening stock", hs_openRead:"Opening stock (counted products)", hs_btc:"+ Bought (count to count)", hs_btcRead:"+ Bought count to count (counted products)", hs_avail:"= Available", hs_close:"− Closing stock (count)", hs_off:"= Offtake (sold)",
+  hs_countThu:"count", hs_countOn:(d)=>`count ${d}`, hs_countsN:(n,d)=>`${n} counts · last ${d}`, hs_countsTip:(l)=>`counts ${l}: the last one is shown`,
+  hs_noCount:"no count", hs_days:(n)=>`${n} days`, hs_after:"Since last count", hs_afterSub:(d)=>`after ${d}`, hs_coverM:(n)=>`${n} mo`,
+  hs_wOffTip:(pv,pd,b,v,d,n)=>`${pv} counted on ${pd} + ${b} bought since − ${v} counted on ${d} (${n} days)`,
+  hs_btTip:(a,b)=>`Bought in the weeks of ${a} to ${b}: after last month's last count, up to this month's last count`,
+  hs_negTip:"Negative: more stock at the shop than we supplied. A purchase missing from our records, a counting mistake, or stock bought elsewhere.",
+  hs_unread:(n)=>`* ${n} product${n === 1 ? "" : "s"} bought or counted without a count the month before: not in this total`,
+  hs_rules:"How to read it. Weeks run Monday to Sunday and are named by their Thursday: W1 is the week of the month's first Thursday. A count or purchase on Friday to Sunday shows under the Thursday before it (a Saturday count is that week's count), on Monday to Wednesday under the Thursday after it. A purchase made after the week's count moves to the next week. Offtake since last count = the count before + bought since − this count. For the month: Offtake = opening stock + bought (count to count) − closing stock. Closing = the month's last count; opening = last month's closing; bought (count to count) = purchases after last month's last count up to this month's last count, so every column adds up. When last month was counted, the month's offtake equals the total of its weekly offtake. A blank count means no count, never 0. Red offtake is negative: check it. All quantities in mastercases (MC).",
+  hs_stale:(d,n)=>`Purchases are entered up to ${d} (${n} days ago). If wholesalers bought after that, the latest offtake reads too low until those sales are entered.`,
+  hs_notFound:"Wholesaler not found.", hs_nothing:"No purchases or counts yet.",
+  hs_facts:(b,c,s,o)=>`Last bought ${b} · last count ${c}${s}${o}`, hs_factStock:(n)=>`: ${n} MC at his shop`, hs_factOff:(n)=>` · sells about ${n} MC a month`,
+});
+Object.assign(T.ar, {
+  t_hist:"سجل التجار", hs_title:"سجل التجار: المشتريات والمخزون", hs_sub:"كل تاجر اليوم، ثم شهراً بشهر وأسبوعاً بأسبوع: ما اشتراه منا، والمخزون المجرود في محله، وما باعه للسوق. اضغط على تاجر لفتح أشهره.",
+  hs_allProd:"كل الأصناف", hs_lastBuy:"آخر شراء", hs_mtd:"المشترى هذا الشهر (كرتونة)", hs_lastCount:"آخر جرد", hs_stock:"المخزون في آخر جرد (كرتونة)", hs_since:"المشترى بعد الجرد (كرتونة)", hs_offM:"التصريف الشهري (كرتونة)", hs_cover:"أشهر المخزون", hs_checks:"للتحقق",
+  hs_kCounted:"تجار مجرودون", hs_kStock:"المخزون في المحلات، آخر جرد (كرتونة)", hs_kOff:(m)=>`المبيع للسوق في ${m} (كرتونة)`, hs_kChecks:"أشهر سالبة للتحقق (آخر 3)",
+  hs_dlAll:"تنزيل الكل (Excel)", hs_dlOne:"تنزيل (Excel)", hs_back:"→ كل التجار", hs_lastN:(n)=>`آخر ${n} أشهر`, hs_allM:"كل الأشهر", hs_wsPage:"صفحته", hs_line:"كرتونة",
+  hs_expAll:"فتح كل الأسابيع", hs_colAll:"طي كل الأسابيع", hs_tgOpen:"عرض الأسابيع", hs_tgClose:"عرض مجموع الشهر فقط", hs_tgHint:"اضغط على شهر لفتح أسابيعه أو طيّها. ملف Excel يُفتح بالطريقة نفسها، مع + / − فوق الأعمدة.", hs_total:"المجموع", hs_wk:(n)=>`W${n}`,
+  hs_block:"كل الأصناف", hs_boughtAll:"المشترى – كل الأصناف", hs_countedAll:"المخزون المجرود – كل الأصناف",
+  hs_wBought:"المشترى – أسبوعياً", hs_wStock:"الجرد – أسبوعياً", hs_wOff:"التصريف منذ الجرد السابق",
+  hs_open:"مخزون البداية", hs_openRead:"مخزون البداية (الأصناف المجرودة)", hs_btc:"+ المشترى (من جرد إلى جرد)", hs_btcRead:"+ المشترى من جرد إلى جرد (الأصناف المجرودة)", hs_avail:"= المتاح", hs_close:"− مخزون النهاية (الجرد)", hs_off:"= التصريف (المبيع)",
+  hs_countThu:"جرد", hs_countOn:(d)=>`جرد ${d}`, hs_countsN:(n,d)=>`${n} جرود · آخرها ${d}`, hs_countsTip:(l)=>`جرود ${l}: يظهر آخرها`,
+  hs_noCount:"لا جرد", hs_days:(n)=>`${n} يوماً`, hs_after:"بعد آخر جرد", hs_afterSub:(d)=>`بعد ${d}`, hs_coverM:(n)=>`${n} شهر`,
+  hs_wOffTip:(pv,pd,b,v,d,n)=>`${pv} في جرد ${pd} + ${b} اشتراها بعده − ${v} في جرد ${d} (${n} يوماً)`,
+  hs_btTip:(a,b)=>`المشترى في أسابيع ${a} إلى ${b}: بعد آخر جرد في الشهر السابق حتى آخر جرد في هذا الشهر`,
+  hs_negTip:"سالب: مخزون في المحل أكثر مما وردنا له. عملية شراء ناقصة من سجلاتنا، أو خطأ في الجرد، أو بضاعة من مصدر آخر.",
+  hs_unread:(n)=>`* ${n} أصناف اشتُريت أو جُردت دون جرد في الشهر السابق: ليست في هذا المجموع`,
+  hs_rules:"طريقة القراءة. الأسبوع من الاثنين إلى الأحد ويُسمّى بيوم خميسه: W1 هو أسبوع أول خميس في الشهر. الجرد أو الشراء من الجمعة إلى الأحد يظهر تحت الخميس الذي قبله (جرد السبت هو جرد ذلك الأسبوع)، ومن الاثنين إلى الأربعاء تحت الخميس الذي بعده. الشراء بعد جرد الأسبوع ينتقل إلى الأسبوع التالي. التصريف منذ الجرد السابق = الجرد السابق + المشترى بعده − هذا الجرد. للشهر: التصريف = مخزون البداية + المشترى (من جرد إلى جرد) − مخزون النهاية. مخزون النهاية = آخر جرد في الشهر؛ مخزون البداية = نهاية الشهر السابق؛ المشترى من جرد إلى جرد = المشتريات بعد آخر جرد في الشهر السابق حتى آخر جرد في هذا الشهر، فيتطابق كل عمود. إذا جُرد الشهر السابق، فتصريف الشهر = مجموع تصريف أسابيعه. الخانة الفارغة تعني لا جرد، وليست صفراً. التصريف الأحمر سالب: تحقق منه. كل الكميات بالكرتونة.",
+  hs_stale:(d,n)=>`المشتريات مُدخلة حتى ${d} (قبل ${n} يوماً). إن اشترى التجار بعدها، فآخر تصريف يظهر أقل من الحقيقة حتى تُدخل تلك المبيعات.`,
+  hs_notFound:"التاجر غير موجود.", hs_nothing:"لا مشتريات ولا جرد بعد.",
+  hs_facts:(b,c,s,o)=>`آخر شراء ${b} · آخر جرد ${c}${s}${o}`, hs_factStock:(n)=>`: ${n} كرتونة في محله`, hs_factOff:(n)=>` · يبيع نحو ${n} كرتونة شهرياً`,
+});
 let LANG = "en";
 try { LANG = localStorage.getItem("wst_lang") || (navigator.language || "").startsWith("ar") && "ar" || "en"; } catch (e) {}
 const t = (k, ...a) => { const v = T[LANG][k] ?? T.en[k]; return typeof v === "function" ? v(...a) : v; };
@@ -807,12 +866,13 @@ function settings() {
 
 /* ============================== routing ============================== */
 // Sections and their pages (the first page is the default). Old addresses still open the right page.
-const SECTIONS = { home: [], list: [], health: [], next: [], sales: ["ims", "ws", "product", "matrix"], sellout: ["offtake", "counts"], warehouse: ["stock", "inbound", "entry"], admin: ["export", "data"] };
+const SECTIONS = { home: [], list: ["all", "health"], history: [], next: [], sales: ["ims", "ws", "product", "matrix"], sellout: ["offtake", "counts"], warehouse: ["stock", "inbound", "entry"], admin: ["export", "data"] };
 const LEGACY = { "": ["home"], wholesalers: ["list"], ims: ["sales", "ims"], analysis: ["sales", "ws"], offtake: ["sellout", "offtake"], entry: ["warehouse", "entry"], export: ["admin", "export"], data: ["admin", "data"] };
 const route = () => {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, "")), p = h.split("/");
   if (p[0] === "ws" && p[1]) return p[2] === "count" ? { view: "count", id: p[1], edit: p[3] || null } : { view: "ws", id: p[1], sub: ["health", "purchases", "stock", "next"].includes(p[2]) ? p[2] : "overview" };
-  if (p[0] === "wholesalers" && p[1] === "health") return { view: "health", sub: null, item: null };
+  if (p[0] === "history") return { view: "history", id: p[1] || null };
+  if (p[0] === "wholesalers") return { view: "list", sub: SECTIONS.list.includes(p[1]) ? p[1] : "all" };
   const [view, sub] = LEGACY[p[0]] || (SECTIONS[p[0]] && p[0] !== "list" ? [p[0], p[1]] : ["home"]);
   const subs = SECTIONS[view];
   return { view, sub: subs.length ? (subs.includes(sub) ? sub : subs[0]) : null, item: LEGACY[p[0]] ? null : p[2] || null };
@@ -835,8 +895,8 @@ const ICONS = {
 // Section icons for the phone menu
 ICONS.home = ICONS.list; ICONS.sales = ICONS.analysis; ICONS.sellout = ICONS.offtake;
 ICONS.list = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="8" r="3.5"/><path d="M22 20v-1a4 4 0 0 0-3-3.87M16 4.13a3.5 3.5 0 0 1 0 6.75"/></svg>';
-ICONS.health = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>';
 ICONS.admin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>';
+ICONS.history = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>';
 function renderShell(r) {
   const view = r.view;
   document.documentElement.lang = LANG; document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
@@ -844,9 +904,9 @@ function renderShell(r) {
   document.getElementById("brandsub").textContent = t("brandsub");
   document.getElementById("langBtn").textContent = LANG === "ar" ? "EN" : "ع";
   const cur = view === "ws" || view === "count" ? "list" : view;
-  const items = [["home", "#home", t("t_home")], ["list", "#wholesalers", t("t_ws")], ["health", "#health", t("t_health")], ["next", "#next", t("t_next")], ["sales", "#sales", t("t_sales")], ["sellout", "#sellout", t("t_sellout")], ["warehouse", "#warehouse", t("t_wh")], ["admin", "#admin", t("t_admin")]];
+  const items = [["home", "#home", t("t_home")], ["list", "#wholesalers", t("t_ws")], ["history", "#history", t("t_hist")], ["next", "#next", t("t_next")], ["sales", "#sales", t("t_sales")], ["sellout", "#sellout", t("t_sellout")], ["warehouse", "#warehouse", t("t_wh")], ["admin", "#admin", t("t_admin")]];
   const subs = SECTIONS[cur] || [];
-  document.getElementById("subnav").innerHTML = subs.length > 1 ? subs.map((p) => `<a href="#${cur}/${p}" ${p === r.sub ? 'aria-current="page"' : ""}>${esc(t("sub_" + cur + "_" + p))}</a>`).join("") : "";
+  document.getElementById("subnav").innerHTML = subs.length > 1 ? subs.map((p) => `<a href="#${cur === "list" ? "wholesalers" : cur}/${p}" ${p === r.sub ? 'aria-current="page"' : ""}>${esc(t("sub_" + cur + "_" + p))}</a>`).join("") : "";
   document.getElementById("tabs").innerHTML = items.map(([k, h, l]) => `<a href="${h}" ${k === cur ? 'aria-current="page"' : ""}>${esc(l)}</a>`).join("");
   document.getElementById("bottom").innerHTML = items.map(([k, h, l]) => `<a href="${h}" ${k === cur ? 'aria-current="page"' : ""}>${ICONS[k]}<span>${esc(l)}</span></a>`).join("");
   const here = document.querySelector("#bottom a[aria-current]");
@@ -865,8 +925,8 @@ function render() {
   if (!E && !S.loaded) { main.innerHTML = `<div class="panel"><p class="muted">${esc(t("loading"))}</p><div class="skel" style="width:60%"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:40%"></div></div>`; return; }
   if (!E) { if (!(r.view === "admin" && r.sub === "data")) { main.innerHTML = `<div class="notice">${esc(t("noLedger"))} <a href="#admin/data">${esc(t("goData"))}</a></div>`; return; } return viewData(main); }
   if (r.view === "home") return viewHome(main);
-  if (r.view === "list") return viewList(main);
-  if (r.view === "health") return viewHealth(main);
+  if (r.view === "list") return r.sub === "health" ? viewHealth(main) : viewList(main);
+  if (r.view === "history") return r.id ? viewHistWs(main, r.id) : viewHist(main);
   if (r.view === "ws") return viewWs(main, r.id, r.sub);
   if (r.view === "count") return viewCount(main, r.id, r.edit);
   if (r.view === "next") return viewNext(main);
@@ -897,7 +957,7 @@ function viewHome(main) {
       ${tile("#next", now.length, t("h_next"), t("h_nextSub", fmt(now.reduce((a, o) => a + (o.recTotal || 0), 0))))}
       ${tile("#warehouse/stock", fmt(inHand), t("h_wh"), t("h_whSub", reorder.length))}
       ${tile("#sellout/counts", due.length, t("h_counts"), t("h_countsSub", checks))}
-      ${(() => { const H = healthAll(); return tile("#health", H.filter((h) => h.level === "act").length, t("h_homeTile"), t("h_homeSub", H.filter((h) => h.level === "watch").length)); })()}
+      ${(() => { const H = healthAll(); return tile("#wholesalers/health", H.filter((h) => h.level === "act").length, t("h_homeTile"), t("h_homeSub", H.filter((h) => h.level === "watch").length)); })()}
     </div>
     <section class="stack"><h3>${esc(t("att_title"))}</h3><div class="grid2">
       ${card(t("att_reorder"), "#warehouse/stock", reorder.slice(0, 6).map((x) => li(`#warehouse/stock/${x.sku.id}`, skuName(x.sku), x.onHand <= 0 ? t("out") : `${fmt(x.onHand)} MC · ${t("coverM", fmt1(x.onHand / x.perMonth))}`)))}
@@ -2778,6 +2838,451 @@ function viewData(main) {
       try { await S.db.doc("config/wholesalers").set({ extra: list }); toast(t("wsAdded")); } catch (err) { toast(t("err") + (err.code || err.message)); }
     });
   }
+}
+/* ---------- WS history: what each wholesaler bought and his stock, month by month and week by week ---------- */
+// Weeks run Monday to Sunday and are named by their Thursday: a count or a purchase on Friday to Sunday sits under the
+// Thursday before it (a Saturday count is that week's count), Monday to Wednesday under the Thursday after it. A week
+// belongs to the month of its Thursday, so W1 is the week of the month's first Thursday. Per wholesaler and product:
+//   week:  bought = purchases that week; one made after the week's count moves to the next week, so the weeks add up.
+//          stock = the week's last count. Offtake since last count = the count before + bought since − this count.
+//   month: closing = the last count in the month's weeks (blank when none: never read as 0); opening = last month's
+//          closing, when last month was counted; bought (count to count) = the weeks after last month's last count up
+//          to this month's last count (to the month's end when it has none); offtake = opening + bought − closing.
+//          When last month was counted, the month's offtake is the total of its weeks' offtake.
+const ymLabel = (m) => `${monthLabel(m)} ${m.slice(2, 4)}`;
+const hsFmt = (o) => new Intl.DateTimeFormat(LANG === "ar" ? "ar-SY-u-nu-latn" : "en-GB", { ...o, timeZone: "UTC" });
+const hsDay = (iso) => (iso ? hsFmt({ day: "numeric", month: "short" }).format(new Date(iso + "T00:00:00Z")) : "—");
+const hsWday = (iso) => hsFmt({ weekday: "short" }).format(new Date(iso + "T00:00:00Z"));
+const thursdayOf = (iso) => addDays(iso, 4 - (new Date(iso + "T00:00:00Z").getUTCDay() || 7));
+function histCal() {
+  const day = todayISO();
+  if (E._hc && E._hc.day === day) return E._hc;
+  const first = [E.ledgerStart, ...E.wsList.map((w) => w.counts[0]?.date)].filter(Boolean).sort()[0] || day;
+  const m0 = thursdayOf(first).slice(0, 7);
+  let th = thursdayOf(m0 + "-01"); if (th.slice(0, 7) < m0) th = addDays(th, 7); // that month's first Thursday
+  const last = thursdayOf(day), weeks = [], Ms = [], weeksOf = [], wIx = new Map();
+  for (; th <= last && weeks.length < 1200; th = addDays(th, 7)) {
+    const m = th.slice(0, 7);
+    if (Ms.at(-1) !== m) { Ms.push(m); weeksOf.push([]); }
+    wIx.set(th, weeks.length); weeksOf.at(-1).push(weeks.length);
+    weeks.push({ th, m, mi: Ms.length - 1, n: weeksOf.at(-1).length, end: addDays(th, 3) });
+  }
+  return (E._hc = { day, Ms, weeks, weeksOf, wIx });
+}
+function histProduct(w, r, C) {
+  const today = todayISO(), W = C.weeks, nW = W.length, buys = E.del.get(w.id)?.get(r.sku.id) || [];
+  const wk = W.map(() => ({ bought: 0, close: null, closeDate: null, dates: [], off: null, prevW: null, since: 0, days: null }));
+  for (const x of r.series) { const k = C.wIx.get(thursdayOf(x.date)); if (k == null) continue; const c = wk[k]; c.close = x.v; c.closeDate = x.date; c.dates.push(x.date); } // oldest first: the week's last count wins
+  const cut = (j) => wk[j].closeDate || W[j].end;
+  let after = 0, k = 0;
+  for (const [d, q] of buys) { // oldest first
+    if (d > today) continue;
+    while (k < nW && d > cut(k)) k++;
+    if (k < nW) wk[k].bought += q; else after += q;
+  }
+  let prev = null;
+  for (let j = 0; j < nW; j++) {
+    const c = wk[j]; if (c.close == null) continue;
+    if (prev != null) { let b = 0; for (let x = prev + 1; x <= j; x++) b += wk[x].bought; c.since = b; c.off = wk[prev].close + b - c.close; c.prevW = prev; c.days = dayDiff(wk[prev].closeDate, c.closeDate); }
+    prev = j;
+  }
+  let prevCut = -1;
+  const cells = C.Ms.map((m, i) => {
+    const ks = C.weeksOf[i], lastC = ks.filter((j) => wk[j].close != null).at(-1) ?? null, cutW = lastC ?? ks.at(-1), from = prevCut + 1;
+    let bought = 0, wb = 0, woff = null;
+    for (let j = from; j <= cutW; j++) bought += wk[j].bought;
+    for (const j of ks) { wb += wk[j].bought; if (wk[j].off != null) woff = (woff ?? 0) + wk[j].off; }
+    prevCut = cutW;
+    return { m, ks, from, cutW, lastC, bought, wb, woff, open: null, openDate: null, avail: null, close: lastC == null ? null : wk[lastC].close, closeDate: lastC == null ? null : wk[lastC].closeDate, off: null, days: null };
+  });
+  for (let i = 1; i < cells.length; i++) {
+    const c = cells[i], p = cells[i - 1];
+    if (p.close == null) continue;
+    c.open = p.close; c.openDate = p.closeDate; c.avail = c.open + c.bought;
+    if (c.close != null) { c.off = c.avail - c.close; c.days = dayDiff(c.openDate, c.closeDate); }
+  }
+  let tail = after; for (let j = prevCut + 1; j < nW; j++) tail += wk[j].bought; // bought after the last month's cut
+  return { sku: r.sku, r, wk, cells, after, tail };
+}
+// All products, month by month. The reading rows add up only products with an offtake that month, so
+// opening + bought − closing = offtake holds on the totals too; "all" is everything he bought in the month's weeks and
+// "counted" the stock counted that month on every product, including a first count that has no offtake yet.
+function histTotal(prods, n) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const x = { all: 0, counted: 0, nCounted: 0, woff: 0, nWoff: 0, open: 0, bought: 0, avail: 0, close: 0, off: 0, read: 0, neg: 0, unread: 0 };
+    for (const p of prods) {
+      const c = p.cells[i];
+      x.all += c.wb;
+      if (c.close != null) { x.counted += c.close; x.nCounted++; }
+      if (c.woff != null) { x.woff += c.woff; x.nWoff++; }
+      if (c.off != null) { x.read++; x.open += c.open; x.bought += c.bought; x.avail += c.avail; x.close += c.close; x.off += c.off; if (c.off < 0) x.neg++; }
+      else if (c.bought > 0 || c.close != null) x.unread++;
+    }
+    out.push(x);
+  }
+  return out;
+}
+function histTotalW(prods, n) {
+  const out = [];
+  for (let k = 0; k < n; k++) {
+    const x = { bought: 0, close: 0, nClose: 0, off: 0, nOff: 0 };
+    for (const p of prods) { const c = p.wk[k]; x.bought += c.bought; if (c.close != null) { x.close += c.close; x.nClose++; } if (c.off != null) { x.off += c.off; x.nOff++; } }
+    out.push(x);
+  }
+  return out;
+}
+function histWs(w) {
+  if (w._hist) return w._hist;
+  const C = histCal(), Ms = C.Ms;
+  const prods = w.skuRows.filter((r) => r.everDel > 0 || r.counted).map((r) => histProduct(w, r, C));
+  const visit = Ms.map(() => null), wvisit = C.weeks.map(() => []);
+  for (const c of w.counts) { const k = C.wIx.get(thursdayOf(c.date)); if (k == null) continue; if (!wvisit[k].includes(c.date)) wvisit[k].push(c.date); visit[C.weeks[k].mi] = c.date; }
+  const days = visit.map((d, i) => (d && i && visit[i - 1] ? dayDiff(visit[i - 1], d) : null));
+  let pv = null;
+  const wdays = wvisit.map((a) => { if (!a.length) return null; const d = a.at(-1), n = pv ? dayDiff(pv, d) : null; pv = d; return n; });
+  const sum = (f) => prods.reduce((a, p) => a + f(p), 0);
+  return (w._hist = { w, C, Ms, prods, visit, wvisit, days, wdays, lastVisit: w.counts.at(-1)?.date || null, tot: histTotal(prods, Ms.length), totW: histTotalW(prods, C.weeks.length), after: sum((p) => p.after), tail: sum((p) => p.tail) });
+}
+// Months to show for one wholesaler: from his first purchase or count to this month.
+function histRange(H) {
+  const f = H.Ms.findIndex((_, i) => H.tot[i].all > 0 || H.visit[i] || H.tot[i].unread > 0);
+  return f < 0 ? [H.Ms.length - 1] : [...H.Ms.keys()].slice(f);
+}
+// Where he stands today (for one product, or all of them).
+function histNow(w, skuId) {
+  const H = histWs(w), today = todayISO(), n = H.Ms.length;
+  const prods = skuId ? H.prods.filter((p) => p.sku.id === skuId) : H.prods;
+  const tot = skuId ? histTotal(prods, n) : H.tot;
+  let lastBuy = null, mtd = 0, ever = 0;
+  for (const p of prods) for (const [d, q] of E.del.get(w.id)?.get(p.sku.id) || []) {
+    if (d > today) continue;
+    ever += q; if (!lastBuy || d > lastBuy) lastBuy = d; if (d.slice(0, 7) === today.slice(0, 7)) mtd += q;
+  }
+  const rs = prods.map((p) => p.r).filter((r) => r.counted);
+  const stock = rs.length ? rs.reduce((a, r) => a + r.stock, 0) : null;
+  const lastCount = rs.reduce((m, r) => (!m || r.lastDate > m ? r.lastDate : m), null);
+  const since = rs.reduce((a, r) => a + (r.delSince || 0), 0);
+  // pace: each product's offtake over the days its readings of the last 3 months cover, put on a 30-day month.
+  // A negative month is a check, not a sale, so it is left out of the pace (it still shows in the months).
+  let perDay = 0, paced = false, checks = 0;
+  for (const p of prods) {
+    let off = 0, days = 0;
+    for (let i = Math.max(0, n - 3); i < n; i++) { const c = p.cells[i]; if (c.off == null) continue; if (c.off < 0) { checks++; continue; } if (c.days > 0) { off += c.off; days += c.days; } }
+    if (days > 0) { perDay += off / days; paced = true; }
+  }
+  const offM = paced ? perDay * 30 : null;
+  return { lastBuy, mtd, ever, stock, lastCount, since, offM, cover: stock != null && offM > 0 ? stock / offM : null, checks, tot };
+}
+const histFacts = (x) => t("hs_facts", x.lastBuy ? fmtDate(x.lastBuy) : t("neverBought2"), x.lastCount ? fmtDate(x.lastCount) : t("notCounted"), x.stock != null ? t("hs_factStock", fmt(x.stock)) : "", x.offM != null ? t("hs_factOff", fmt1(x.offM)) : "");
+const histStale = () => { const d = E.ledgerEnd, n = d ? dayDiff(d, todayISO()) : 0; return d && n > 7 ? t("hs_stale", fmtDate(d), n) : ""; };
+
+/* ---------- WS history: every wholesaler today ---------- */
+function viewHist(main) {
+  const Ms = histCal().Ms, n = Ms.length, today = todayISO();
+  const sku = E.wsSkus.some((x) => x.id === S.hsSku) ? S.hsSku : "";
+  const list = E.wsList.filter((w) => w.totalDel > 0 || w.counts.length).map((w) => ({ w, x: histNow(w, sku || null) })).filter(({ x }) => !sku || x.ever > 0 || x.stock != null);
+  if (sku) list.sort((a, b) => b.x.ever - a.x.ever);
+  const counted = list.filter(({ x }) => x.lastCount).length;
+  const stockAll = list.reduce((a, { x }) => a + (x.stock || 0), 0);
+  const pm = n > 1 ? n - 2 : null; // the last full month
+  const offPrev = pm == null ? 0 : list.reduce((a, { x }) => a + x.tot[pm].off, 0), readPrev = pm == null ? 0 : list.reduce((a, { x }) => a + x.tot[pm].read, 0);
+  const checks = list.reduce((a, { x }) => a + x.checks, 0), stale = histStale();
+  const dash = '<span class="muted">—</span>', dot = '<span class="muted">·</span>';
+  const num = (v) => `<td class="r num">${v == null ? dash : fmt(v)}</td>`;
+  const dateCell = (d, none) => `<td>${d ? `${esc(fmtDate(d))}<span class="sub2">${esc(t("daysAgo", dayDiff(d, today)))}</span>` : `<span class="muted">${esc(none)}</span>`}</td>`;
+  main.innerHTML = `
+    <div class="head"><div><h2>${esc(t("hs_title"))}</h2><p class="sub" style="max-width:80ch">${esc(t("hs_sub"))}</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+        <div class="field"><label for="hsSku">${esc(t("product"))}</label><select class="inp" id="hsSku"><option value="">${esc(t("hs_allProd"))}</option>${E.wsSkus.map((x) => `<option value="${esc(x.id)}" ${x.id === sku ? "selected" : ""}>${esc(skuName(x))}</option>`).join("")}</select></div>
+        <button class="btn pri" type="button" id="hsDl">${esc(t("hs_dlAll"))}</button></div></div>
+    <div class="kpis">
+      <div class="kpi"><b class="num">${esc(t("counted_n", counted, list.length))}</b><span>${esc(t("hs_kCounted"))}</span></div>
+      <div class="kpi"><b class="num">${fmt(stockAll)}</b><span>${esc(t("hs_kStock"))}</span></div>
+      <div class="kpi"><b class="num">${readPrev ? fmt(offPrev) : "—"}</b><span>${esc(t("hs_kOff", pm == null ? "—" : `${monthLabel(Ms[pm])} ${Ms[pm].slice(0, 4)}`))}</span></div>
+      <div class="kpi"><b class="num">${checks}</b><span>${esc(t("hs_kChecks"))}</span></div></div>
+    ${stale ? `<div class="notice">${esc(stale)}</div>` : ""}
+    <div class="panel flush scroll"><table class="mkt wsx hsx">
+      <thead><tr><th>${esc(t("wholesaler"))}</th><th>${esc(t("hs_lastBuy"))}</th><th class="r">${esc(t("hs_mtd"))}</th><th>${esc(t("hs_lastCount"))}</th><th class="r">${esc(t("hs_stock"))}</th><th class="r">${esc(t("hs_since"))}</th><th class="r">${esc(t("hs_offM"))}</th><th class="r">${esc(t("hs_cover"))}</th><th class="r">${esc(t("hs_checks"))}</th></tr></thead>
+      <tbody>${list.map(({ w, x }) => `<tr class="click" data-href="#history/${esc(w.id)}">
+        <td><a class="name" dir="auto" href="#history/${esc(w.id)}">${esc(w.name)}</a></td>
+        ${dateCell(x.lastBuy, t("neverBought2"))}
+        <td class="r num">${x.mtd ? fmt(x.mtd) : dot}</td>
+        ${dateCell(x.lastCount, t("notCounted"))}
+        ${num(x.stock)}
+        <td class="r num">${x.lastCount ? (x.since ? fmt(x.since) : dot) : dash}</td>
+        ${num(x.offM)}
+        <td class="r num">${x.cover == null ? dash : esc(t("hs_coverM", fmt1(x.cover)))}</td>
+        <td class="r num">${x.checks ? `<b class="hs-negt">${x.checks}</b>` : dot}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <p class="small muted" style="max-width:90ch">${esc(t("hs_rules"))}</p>`;
+  main.querySelectorAll("tr.click[data-href]").forEach((tr) => tr.addEventListener("click", (e) => { if (!e.target.closest("a")) go(tr.dataset.href); }));
+  document.getElementById("hsSku").addEventListener("change", (e) => { S.hsSku = e.target.value; render(); });
+  document.getElementById("hsDl").addEventListener("click", () => exportHist(list.map(({ w }) => w.id)));
+}
+
+/* ---------- WS history: one wholesaler, week by week inside each month ---------- */
+// Which months show their weeks: the person's choice (S.hsOpen, month keys, kept while the page is open), or by default
+// the last 3 months of his history. The Excel download opens with the same months expanded.
+const histOpenFn = (H, range) => { const dflt = new Set(range.slice(-3)); return (i) => (S.hsOpen ? S.hsOpen.has(H.Ms[i]) : dflt.has(i)); };
+function viewHistWs(main, id) {
+  const w = E.wsById.get(id), back = `<a class="small" href="#history">${esc(t("hs_back"))}</a>`;
+  if (!w) { main.innerHTML = `${back}<div class="notice">${esc(t("hs_notFound"))}</div>`; return; }
+  const H = histWs(w), x = histNow(w, null), C = H.C, W = C.weeks, Ms = H.Ms, T0 = H.tot, TW = H.totW, all = histRange(H), win = 6;
+  const pick = (ix) => H.prods.filter((p) => p.tail || ix.some((i) => p.cells[i].wb || p.cells[i].bought || p.cells[i].close != null || p.cells[i].open != null));
+  let idx = S.hsAll ? all : all.slice(-win), prods = pick(idx), forced = false;
+  if (!prods.length && idx.length < all.length) { idx = all; prods = pick(idx); forced = true; } // nothing lately: show his whole history
+  const isOpen = histOpenFn(H, all), weeks = idx.some(isOpen); // weekly rows show while any month in view is open
+  const aftV = weeks ? H.after : H.tail, showAfter = aftV > 0, stale = histStale();
+  const cols = idx.flatMap((i) => (isOpen(i) ? [...C.weeksOf[i].map((k) => ({ k })), { i }] : [{ i }]));
+  const span = cols.length + (showAfter ? 1 : 0), mc = weeks ? " hs-m" : "";
+  const dash = '<span class="muted">—</span>', dot = '<span class="muted">·</span>', blank = '<td class="hs-x"></td>';
+  const td = (v, o = {}) => `<td class="r num${o.cls || ""}"${o.tip ? ` title="${esc(o.tip)}"` : ""}>${v == null ? dash : v === 0 && o.b ? dot : fmt(v)}${o.mark && v != null ? "*" : ""}</td>`;
+  const offTd = (v, o = {}) => { const neg = v != null && v < 0, tip = neg ? t("hs_negTip") + (o.tip ? " · " + o.tip : "") : o.tip; return `<td class="r num${o.cls || ""}${neg ? " hs-neg" : ""}"${tip ? ` title="${esc(tip)}"` : ""}>${v == null ? dash : fmt(v)}${o.mark && v != null && !neg ? "*" : ""}</td>`; };
+  const aft = (v) => (showAfter ? `<td class="r num hs-after">${v ? fmt(v) : dot}</td>` : "");
+  const gap = showAfter ? '<td class="hs-after"></td>' : "";
+  const row = (label, cells, after, cls = "") => `<tr${cls ? ` class="${cls}"` : ""}><td class="hs-lab hs-st">${esc(label)}</td>${cells}${after}</tr>`;
+  const grp = (html) => `<tr class="grp"><td class="hs-st">${html}</td><td colspan="${span}"></td></tr>`;
+  const per = (fw, fm) => cols.map((c) => (c.k != null ? fw(c.k) : fm(c.i))).join("");
+  const mOnly = (fm) => per(() => blank, fm);
+  const wkCount = (k) => { const a = H.wvisit[k]; if (!a.length) return ""; const d = a.at(-1); return a.length > 1 ? t("hs_countsN", a.length, hsDay(d)) : d === W[k].th ? t("hs_countThu") : t("hs_countOn", `${hsWday(d)} ${hsDay(d)}`); };
+  const sub = (i) => `<span class="sub2">${esc(H.visit[i] ? t("hs_countOn", hsDay(H.visit[i])) : t("hs_noCount"))}</span>${H.days[i] ? `<span class="sub2">${esc(t("hs_days", H.days[i]))}</span>` : ""}`;
+  const tg = (i) => { const o = isOpen(i); return `<button type="button" class="hs-tg" data-m="${Ms[i]}" aria-expanded="${o}" title="${esc(t(o ? "hs_tgClose" : "hs_tgOpen"))}"><span class="caret">${o ? "▾" : LANG === "ar" ? "◂" : "▸"}</span>${esc(ymLabel(Ms[i]))}</button>`; };
+  const weekTh = (k) => { const cn = wkCount(k); return `<th class="r hs-w">${esc(t("hs_wk", W[k].n))}<span class="sub2">${esc(hsDay(W[k].th))}</span>${cn ? `<span class="sub2 hs-cnt">${esc(cn)}</span>` : ""}</th>`; };
+  const afterTh = (rs) => (showAfter ? `<th class="r hs-after"${rs}>${esc(t("hs_after"))}<span class="sub2">${esc(t("hs_afterSub", hsDay(H.lastVisit)))}</span></th>` : "");
+  const head = weeks
+    ? `<tr><th class="hs-st" rowspan="2">${esc(t("hs_line"))}</th>${idx.map((i) => (isOpen(i) ? `<th class="hs-mh" colspan="${C.weeksOf[i].length + 1}">${tg(i)}</th>` : `<th class="r hs-m hs-mc" rowspan="2">${tg(i)}${sub(i)}</th>`)).join("")}${afterTh(' rowspan="2"')}</tr>
+       <tr>${idx.filter(isOpen).map((i) => C.weeksOf[i].map(weekTh).join("") + `<th class="r hs-m">${esc(t("hs_total"))}${sub(i)}</th>`).join("")}</tr>`
+    : `<tr><th class="hs-st">${esc(t("hs_line"))}</th>${idx.map((i) => `<th class="r hs-mc">${tg(i)}${sub(i)}</th>`).join("")}${afterTh("")}</tr>`;
+  const rd = (i, k) => (T0[i].read ? T0[i][k] : null), unreadTip = (i) => (T0[i].unread && T0[i].read ? t("hs_unread", T0[i].unread) : "");
+  const tot = weeks ? [
+    row(t("hs_wBought"), per((k) => td(TW[k].bought, { b: 1 }), (i) => td(T0[i].all, { b: 1, cls: mc })), aft(aftV)),
+    row(t("hs_wStock"), per((k) => td(TW[k].nClose ? TW[k].close : null), (i) => td(T0[i].nCounted ? T0[i].counted : null, { cls: mc })), gap),
+    row(t("hs_wOff"), per((k) => offTd(TW[k].nOff ? TW[k].off : null), (i) => offTd(T0[i].nWoff ? T0[i].woff : null, { cls: mc })), gap, "hs-woff"),
+  ] : [
+    row(t("hs_boughtAll"), per(null, (i) => td(T0[i].all, { b: 1 })), aft(aftV)),
+    row(t("hs_countedAll"), per(null, (i) => td(T0[i].nCounted ? T0[i].counted : null)), gap),
+  ];
+  tot.push(
+    row(t("hs_openRead"), mOnly((i) => td(rd(i, "open"), { cls: mc })), gap),
+    row(t("hs_btcRead"), mOnly((i) => td(rd(i, "bought"), { b: 1, cls: mc })), gap),
+    row(t("hs_avail"), mOnly((i) => td(rd(i, "avail"), { cls: mc })), gap),
+    row(t("hs_close"), mOnly((i) => td(rd(i, "close"), { cls: mc })), gap),
+    row(t("hs_off"), mOnly((i) => offTd(rd(i, "off"), { cls: mc, tip: unreadTip(i), mark: !!unreadTip(i) })), gap, "hs-off"));
+  const pBlock = (p) => {
+    const M = p.cells, K = p.wk;
+    const stTip = (k) => { const c = K[k]; if (c.close == null) return ""; return c.dates.length > 1 ? t("hs_countsTip", c.dates.map(hsDay).join(", ")) : c.closeDate !== W[k].th ? t("hs_countOn", `${hsWday(c.closeDate)} ${hsDay(c.closeDate)}`) : ""; };
+    const offTip = (k) => { const c = K[k]; return c.off == null ? "" : t("hs_wOffTip", fmt(K[c.prevW].close), hsDay(K[c.prevW].closeDate), fmt(c.since), fmt(c.close), hsDay(c.closeDate), c.days); };
+    const btTip = (i) => t("hs_btTip", hsDay(W[M[i].from].th), hsDay(W[M[i].cutW].th));
+    const mStTip = (i) => (M[i].closeDate && M[i].closeDate !== H.visit[i] ? t("hs_countOn", hsDay(M[i].closeDate)) : "");
+    const rows = weeks ? [
+      row(t("hs_wBought"), per((k) => td(K[k].bought, { b: 1 }), (i) => td(M[i].wb, { b: 1, cls: mc })), aft(p.after)),
+      row(t("hs_wStock"), per((k) => td(K[k].close, { tip: stTip(k) }), (i) => td(M[i].close, { cls: mc, tip: mStTip(i) })), gap),
+      row(t("hs_wOff"), per((k) => offTd(K[k].off, { tip: offTip(k) }), (i) => offTd(M[i].woff, { cls: mc })), gap, "hs-woff"),
+    ] : [];
+    rows.push(
+      row(t("hs_open"), mOnly((i) => td(M[i].open, { cls: mc })), gap),
+      row(t("hs_btc"), mOnly((i) => td(M[i].bought, { b: 1, cls: mc, tip: btTip(i) })), weeks ? gap : aft(p.tail)),
+      row(t("hs_avail"), mOnly((i) => td(M[i].avail, { cls: mc })), gap),
+      row(t("hs_close"), mOnly((i) => td(M[i].close, { cls: mc, tip: mStTip(i) })), gap),
+      row(t("hs_off"), mOnly((i) => offTd(M[i].off, { cls: mc })), gap, "hs-off"));
+    return `<tbody>${grp(`<span class="name">${esc(skuName(p.sku))}</span><span class="sub2">${esc(t("f_" + fmtOf(p.sku)))}${skuAlt(p.sku) ? " · " + esc(skuAlt(p.sku)) : ""}</span>`)}${rows.join("")}</tbody>`;
+  };
+  const nOpen = idx.filter(isOpen).length;
+  main.innerHTML = `
+    ${back}
+    <div class="head"><div><h2><span dir="auto">${esc(w.name)}</span></h2><p class="sub">${esc(histFacts(x))}</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+        <button class="btn" type="button" id="hsExp" ${nOpen === idx.length ? "disabled" : ""}>${esc(t("hs_expAll"))}</button>
+        <button class="btn" type="button" id="hsCol" ${nOpen === 0 ? "disabled" : ""}>${esc(t("hs_colAll"))}</button>
+        ${all.length > win && !forced ? `<button class="btn" type="button" id="hsAll">${esc(S.hsAll ? t("hs_lastN", win) : t("hs_allM"))}</button>` : ""}
+        <a class="btn" href="#ws/${esc(w.id)}">${esc(t("hs_wsPage"))}</a>
+        <button class="btn pri" type="button" id="hsDl1">${esc(t("hs_dlOne"))}</button></div></div>
+    ${stale ? `<div class="notice">${esc(stale)}</div>` : ""}
+    ${prods.length ? `<p class="small muted">${esc(t("hs_tgHint"))}</p><div class="panel flush scroll hs-wrap"><table class="mkt wsx hs${weeks ? " hs-wk" : ""}">
+      <thead>${head}</thead>
+      <tbody>${grp(`<b>${esc(t("hs_block"))}</b>`)}${tot.join("")}</tbody>${prods.map(pBlock).join("")}
+    </table></div>` : `<div class="notice">${esc(t("hs_nothing"))}</div>`}
+    <p class="small muted" style="max-width:90ch">${esc(t("hs_rules"))}</p>`;
+  const wrap = main.querySelector(".hs-wrap");
+  if (wrap && S._hsScroll != null) { wrap.scrollLeft = S._hsScroll; S._hsScroll = null; }
+  const keepScroll = () => { if (wrap) S._hsScroll = wrap.scrollLeft; };
+  main.querySelectorAll(".hs-tg").forEach((b) => b.addEventListener("click", () => {
+    const s = new Set(S.hsOpen || idx.filter(isOpen).map((i) => Ms[i])), m = b.dataset.m;
+    if (s.has(m)) s.delete(m); else s.add(m);
+    S.hsOpen = s; keepScroll(); render();
+  }));
+  document.getElementById("hsExp").addEventListener("click", () => { S.hsOpen = new Set(Ms); keepScroll(); render(); });
+  document.getElementById("hsCol").addEventListener("click", () => { S.hsOpen = new Set(); keepScroll(); render(); });
+  const a = document.getElementById("hsAll"); if (a) a.addEventListener("click", () => { S.hsAll = !S.hsAll; render(); });
+  document.getElementById("hsDl1").addEventListener("click", () => exportHist([w.id]));
+}
+
+/* ---------- WS history: Excel ---------- */
+// Summary (one row per wholesaler), then one sheet per wholesaler: every month split into its Thursday weeks and a
+// month total, with the weekly rows (bought, stock count, offtake since last count) and the month reading (opening,
+// bought count to count, available, closing, offtake), all as live formulas so every number can be checked. Then every
+// reading as flat tables (months, weeks) for pivots.
+async function exportHist(ids) {
+  const keep = LANG;
+  if (!S.dl) { toast(t("err") + "downloads unavailable"); return; }
+  try {
+    const ExcelJS = await loadExcelJS();
+    LANG = "en";
+    const list = ids.map((id) => E.wsById.get(id)).filter(Boolean), today = todayISO();
+    const wb = new ExcelJS.Workbook();
+    wb.calcProperties = { fullCalcOnLoad: true }; // Excel works out every formula on opening
+    const fill = (argb) => ({ type: "pattern", pattern: "solid", fgColor: { argb } });
+    const thin = { style: "thin", color: { argb: "FFBFBFBF" } }, box = { top: thin, left: thin, bottom: thin, right: thin };
+    const NUM = '#,##0;[Red]-#,##0;"–"', RED = fill("FFF8D7DA"), GREY = fill("FFF2F2F2"), BLUE = fill("FFD9E1F2"), MFILL = fill("FFEDEDED");
+    const styleHead = (row) => { row.font = { bold: true, size: 10 }; row.alignment = { wrapText: true, vertical: "middle" }; row.height = 30; row.eachCell((c) => { c.fill = BLUE; c.border = box; }); };
+    const ym = (m) => `${monthLabel(m)} ${m.slice(0, 4)}`;
+    const rules = [t("hs_rules"), histStale()].filter(Boolean).join(" ");
+    const used = new Set(["summary", "data (months)", "data (weeks)"]);
+    const sheetName = (s) => { const b = String(s).replace(/[\[\]:*?\/\\']/g, " ").replace(/\s+/g, " ").trim().slice(0, 28) || "WS"; let nm = b, k = 2; while (used.has(nm.toLowerCase())) nm = `${b.slice(0, 24)} (${k++})`; used.add(nm.toLowerCase()); return nm; };
+    const names = new Map(list.map((w) => [w.id, sheetName(w.name)]));
+
+    // 1. Summary
+    const sum = wb.addWorksheet("Summary", { views: [{ state: "frozen", ySplit: 4 }] });
+    const SC = [["Wholesaler", 28], ["Last bought", 12], ["Bought this month (MC)", 11], ["Last count", 12], ["Stock at last count (MC)", 11], ["Bought since count (MC)", 11], ["Offtake per month (MC)", 11], ["Months of stock", 9], ["Checks, last 3 months", 9], ["Total bought (MC)", 11]];
+    sum.columns = SC.map(([, wd]) => ({ width: wd }));
+    const s1 = sum.addRow([`Wholesaler history: bought & stock — ${fmtDate(today)}`]); s1.font = { bold: true, size: 14 }; sum.mergeCells(s1.number, 1, s1.number, SC.length);
+    const s2 = sum.addRow([rules]); s2.font = { italic: true, size: 9, color: { argb: "FF595959" } }; s2.alignment = { wrapText: true, vertical: "top" }; s2.height = 110; sum.mergeCells(s2.number, 1, s2.number, SC.length);
+    sum.addRow([]);
+    const sh = sum.addRow(SC.map(([c]) => c)); styleHead(sh);
+    for (const w of list) {
+      const x = histNow(w, null);
+      const r = sum.addRow([{ text: w.name, hyperlink: `#'${names.get(w.id)}'!A1` }, x.lastBuy || "", x.mtd, x.lastCount || "not counted", x.stock ?? "", x.lastCount ? x.since : "", x.offM == null ? "" : Math.round(x.offM * 10) / 10, x.cover == null ? "" : Math.round(x.cover * 10) / 10, x.checks || "", x.ever]);
+      r.eachCell({ includeEmpty: true }, (c) => { c.border = box; });
+      r.getCell(1).font = { color: { argb: "FF0563C1" }, underline: true };
+      [3, 5, 6, 10].forEach((k) => { r.getCell(k).numFmt = NUM; });
+      r.getCell(7).numFmt = "#,##0.0"; r.getCell(8).numFmt = "0.0";
+      if (x.checks) { r.getCell(9).font = { bold: true, color: { argb: "FFC00000" } }; r.getCell(9).fill = RED; }
+    }
+    sum.autoFilter = { from: { row: sh.number, column: 1 }, to: { row: sh.number, column: SC.length } };
+
+    // 2. One sheet per wholesaler
+    const flatM = [], flatW = [];
+    for (const w of list) {
+      const H = histWs(w), x = histNow(w, null), C = H.C, W = C.weeks, Ms = H.Ms, idx = histRange(H);
+      const prods = H.prods.filter((p) => p.tail || idx.some((i) => p.cells[i].wb || p.cells[i].bought || p.cells[i].close != null || p.cells[i].open != null));
+      const showAfter = H.after > 0;
+      const cols = idx.flatMap((i) => [...C.weeksOf[i].map((k) => ({ k })), { i }]);
+      const colOfW = new Map(), colOfM = new Map();
+      cols.forEach((c, j) => (c.k != null ? colOfW.set(c.k, j) : colOfM.set(c.i, j)));
+      const aj = cols.length, nc = 1 + cols.length + (showAfter ? 1 : 0), isOpen = histOpenFn(H, idx);
+      const ws = wb.addWorksheet(names.get(w.id), { views: [{ state: "frozen", xSplit: 1, ySplit: 7 }] });
+      ws.columns = [{ width: 40 }, ...cols.map((c) => ({ width: c.k != null ? 10 : 12 })), ...(showAfter ? [{ width: 14 }] : [])];
+      // each month's weeks are one outline group, its total the summary column on the right: Excel's + / − (or the
+      // 1 / 2 buttons above the columns) show the weeks or only the month totals
+      ws.properties.outlineLevelCol = 1; ws.properties.outlineProperties = { summaryRight: true, summaryBelow: false };
+      cols.forEach((c, j) => { const col = ws.getColumn(j + 2), open = isOpen(c.k != null ? W[c.k].mi : c.i); if (c.k != null) { col.outlineLevel = 1; col.hidden = !open; } Object.defineProperty(col, "collapsed", { get: () => c.k == null && !open, configurable: true }); });
+      const Lj = (j) => ws.getColumn(j + 2).letter, Lw = (k) => Lj(colOfW.get(k)), Lm = (i) => Lj(colOfM.get(i));
+      const isM = (j) => cols[j] && cols[j].i != null;
+      const a1 = ws.addRow([w.name]); a1.font = { bold: true, size: 14 };
+      const a2 = ws.addRow([histFacts(x)]); a2.font = { italic: true, size: 10, color: { argb: "FF595959" } };
+      ws.addRow([{ text: "← Summary", hyperlink: "#'Summary'!A1" }]).getCell(1).font = { color: { argb: "FF0563C1" }, underline: true, size: 9 };
+      const r4 = ws.getRow(4), r5 = ws.getRow(5), r6 = ws.getRow(6), r7 = ws.getRow(7);
+      r4.getCell(1).value = "Mastercases (MC)"; r5.getCell(1).value = "Week (its Thursday) / month total"; r6.getCell(1).value = "Count date"; r7.getCell(1).value = "Days since the count before";
+      idx.forEach((i) => { r4.getCell(colOfM.get(i) + 2).value = ym(Ms[i]); }); // on the total column, so it shows with the weeks folded
+      cols.forEach((c, j) => {
+        const cc = j + 2;
+        if (c.k != null) { const wk = W[c.k]; r5.getCell(cc).value = `W${wk.n} · ${hsDay(wk.th)}`; r6.getCell(cc).value = H.wvisit[c.k].join(", "); r7.getCell(cc).value = H.wdays[c.k] ?? ""; }
+        else { r5.getCell(cc).value = `${monthLabel(Ms[c.i])} total`; r6.getCell(cc).value = H.visit[c.i] || "no count"; r7.getCell(cc).value = H.days[c.i] ?? ""; }
+      });
+      if (showAfter) { r5.getCell(aj + 2).value = "Since last count"; r6.getCell(aj + 2).value = `after ${H.lastVisit}`; }
+      for (const r of [r4, r5]) { r.font = { bold: true, size: 10 }; for (let k = 1; k <= nc; k++) { const c = r.getCell(k); c.fill = BLUE; c.border = box; c.alignment = { horizontal: k === 1 ? "left" : "center", vertical: "middle", wrapText: true }; } }
+      r5.height = 28;
+      for (const r of [r6, r7]) { r.font = { size: 9, color: { argb: "FF595959" } }; for (let k = 1; k <= nc; k++) { const c = r.getCell(k); c.border = box; c.alignment = { horizontal: k === 1 ? "left" : "right", wrapText: true }; if (isM(k - 2)) c.fill = MFILL; } }
+      // rows: the all-products block at 9-17, then 10 rows per product (header + 8 lines + a gap)
+      const TOP = 9, BL = 10, KEYS = ["head", "bought", "stock", "woff", "open", "bt", "avail", "close", "off"];
+      const mk = (b) => Object.fromEntries(KEYS.map((key, n) => [key, b + n]));
+      const TR = mk(TOP), PR = prods.map((_, n) => mk(TOP + BL + n * BL));
+      const put = (rn, j, v, f) => { const c = ws.getRow(rn).getCell(j + 2); c.value = f ? { formula: f, result: v } : v ?? null; c.numFmt = NUM; c.border = box; if (isM(j)) c.fill = MFILL; return c; };
+      const neg = (c, v) => { if (v < 0) { c.fill = RED; c.font = { bold: true, color: { argb: "FFC00000" } }; c.note = t("hs_negTip"); } return c; };
+      const label = (rn, text, o = {}) => { const row = ws.getRow(rn), c = row.getCell(1); c.value = text; c.border = box; if (o.bold) row.font = { bold: true }; if (o.fill) for (let k = 1; k <= nc; k++) { row.getCell(k).fill = o.fill; row.getCell(k).border = box; } if (o.strong) for (let k = 1; k <= nc; k++) row.getCell(k).font = { bold: true }; };
+      const S_ = (cells) => (cells.length ? `SUM(${cells.join(",")})` : null);
+      const nil = (R, j, keys) => { for (const key of keys) put(R[key], j, null); };
+      label(TR.head, "All products", { bold: true, fill: GREY });
+      label(TR.bought, "Bought – all products, by week"); label(TR.stock, "Stock counted – all products"); label(TR.woff, "Offtake since last count – all products");
+      label(TR.open, "Opening stock (counted products)"); label(TR.bt, "+ Bought count to count (counted products)"); label(TR.avail, "= Available"); label(TR.close, "− Closing stock (count)"); label(TR.off, "= Offtake (sold)", { strong: 1 });
+      prods.forEach((p, n) => {
+        const R = PR[n], K = p.wk, M = p.cells;
+        label(R.head, `${p.sku.en}${p.sku.ar ? "  ·  " + p.sku.ar : ""}`, { bold: true, fill: GREY });
+        label(R.bought, "Bought – by week"); label(R.stock, "Stock count – by week"); label(R.woff, "Offtake since last count");
+        label(R.open, "Opening stock"); label(R.bt, "+ Bought (count to count)"); label(R.avail, "= Available"); label(R.close, "− Closing stock (count)"); label(R.off, "= Offtake (sold)", { strong: 1 });
+        cols.forEach((col, j) => {
+          if (col.k != null) {
+            const k = col.k, c = K[k];
+            put(R.bought, j, c.bought);
+            const sc = put(R.stock, j, c.close);
+            if (c.close != null && (c.dates.length > 1 || c.closeDate !== W[k].th)) sc.note = c.dates.length > 1 ? `counts ${c.dates.join(", ")}: the last one is shown` : `counted ${c.closeDate}`;
+            if (c.off != null) { const bc = []; for (let y = c.prevW + 1; y <= k; y++) bc.push(Lw(y) + R.bought); neg(put(R.woff, j, c.off, `${Lw(c.prevW)}${R.stock}+SUM(${bc.join(",")})-${Lw(k)}${R.stock}`), c.off); } else put(R.woff, j, null);
+            nil(R, j, ["open", "bt", "avail", "close", "off"]);
+            if (c.bought || c.close != null) flatW.push([w.name, p.sku.en, p.sku.ar || "", FMT_EN[fmtOf(p.sku)], W[k].m, `W${W[k].n}`, W[k].th, c.bought, c.dates.join(", "), c.close ?? "", c.prevW != null ? K[c.prevW].closeDate : "", c.days ?? "", c.off ?? "", c.off != null && c.off < 0 ? "negative: check" : c.close != null && c.prevW == null ? "first count" : ""]);
+          } else {
+            const i = col.i, c = M[i], ks = C.weeksOf[i], X = Lm(i);
+            put(R.bought, j, c.wb, `SUM(${Lw(ks[0])}${R.bought}:${Lw(ks.at(-1))}${R.bought})`);
+            put(R.stock, j, c.close, c.lastC != null ? `${Lw(c.lastC)}${R.stock}` : null);
+            const wo = ks.filter((k) => K[k].off != null);
+            if (wo.length) neg(put(R.woff, j, c.woff, S_(wo.map((k) => Lw(k) + R.woff))), c.woff); else put(R.woff, j, null);
+            put(R.open, j, c.open, c.open != null ? `${Lm(i - 1)}${R.close}` : null);
+            const bt = []; for (let y = c.from; y <= c.cutW; y++) if (colOfW.has(y)) bt.push(Lw(y) + R.bought);
+            put(R.bt, j, c.bought, S_(bt));
+            put(R.avail, j, c.avail, c.avail != null ? `${X}${R.open}+${X}${R.bt}` : null);
+            put(R.close, j, c.close, c.close != null ? `${X}${R.stock}` : null);
+            if (c.off != null) { const oc = put(R.off, j, c.off, `${X}${R.avail}-${X}${R.close}`); oc.font = { bold: true }; neg(oc, c.off); } else put(R.off, j, null);
+            if (c.wb || c.bought || c.close != null || c.open != null) flatM.push([w.name, p.sku.en, p.sku.ar || "", FMT_EN[fmtOf(p.sku)], Ms[i], c.wb, c.openDate || "", c.closeDate || "", c.days ?? "", c.open ?? "", c.bought, c.avail ?? "", c.close ?? "", c.off ?? "", c.off != null && c.off < 0 ? "negative: check" : c.close == null ? (c.bought ? "no count this month" : "") : c.open == null ? "first count, or no count the month before" : ""]);
+          }
+        });
+        if (showAfter) { put(R.bought, aj, p.after); nil(R, aj, ["stock", "woff", "open", "bt", "avail", "close", "off"]); }
+      });
+      // all products: sums of the product lines, so they can be checked in Excel too
+      const PP = prods.map((p, n) => [p, PR[n]]);
+      cols.forEach((col, j) => {
+        if (col.k != null) {
+          const k = col.k, sc = PP.filter(([p]) => p.wk[k].close != null), so = PP.filter(([p]) => p.wk[k].off != null);
+          put(TR.bought, j, prods.reduce((a, p) => a + p.wk[k].bought, 0), S_(PP.map(([, R]) => Lw(k) + R.bought)));
+          put(TR.stock, j, sc.length ? sc.reduce((a, [p]) => a + p.wk[k].close, 0) : null, S_(sc.map(([, R]) => Lw(k) + R.stock)));
+          if (so.length) { const v = so.reduce((a, [p]) => a + p.wk[k].off, 0); neg(put(TR.woff, j, v, S_(so.map(([, R]) => Lw(k) + R.woff))), v); } else put(TR.woff, j, null);
+          nil(TR, j, ["open", "bt", "avail", "close", "off"]);
+        } else {
+          const i = col.i, ks = C.weeksOf[i], X = Lm(i), V = (f, L) => L.reduce((a, [p]) => a + f(p.cells[i]), 0);
+          const sc = PP.filter(([p]) => p.cells[i].close != null), so = PP.filter(([p]) => p.cells[i].woff != null), read = PP.filter(([p]) => p.cells[i].off != null);
+          put(TR.bought, j, V((c) => c.wb, PP), `SUM(${Lw(ks[0])}${TR.bought}:${Lw(ks.at(-1))}${TR.bought})`);
+          put(TR.stock, j, sc.length ? V((c) => c.close, sc) : null, S_(sc.map(([, R]) => X + R.stock)));
+          if (so.length) { const v = V((c) => c.woff, so); neg(put(TR.woff, j, v, S_(so.map(([, R]) => X + R.woff))), v); } else put(TR.woff, j, null);
+          if (!read.length) { nil(TR, j, ["open", "bt", "avail", "close", "off"]); return; }
+          put(TR.open, j, V((c) => c.open, read), S_(read.map(([, R]) => X + R.open)));
+          put(TR.bt, j, V((c) => c.bought, read), S_(read.map(([, R]) => X + R.bt)));
+          put(TR.avail, j, V((c) => c.avail, read), `${X}${TR.open}+${X}${TR.bt}`);
+          put(TR.close, j, V((c) => c.close, read), S_(read.map(([, R]) => X + R.close)));
+          const off = V((c) => c.off, read), oc = put(TR.off, j, off, `${X}${TR.avail}-${X}${TR.close}`);
+          oc.font = { bold: true }; neg(oc, off);
+          const un = PP.length - read.length - PP.filter(([p]) => p.cells[i].bought <= 0 && p.cells[i].close == null).length;
+          if (un > 0 && !oc.note) oc.note = t("hs_unread", un);
+        }
+      });
+      if (showAfter) { put(TR.bought, aj, H.after, S_(PP.map(([, R]) => Lj(aj) + R.bought))); nil(TR, aj, ["stock", "woff", "open", "bt", "avail", "close", "off"]); }
+    }
+
+    // 3. Every reading, one line each
+    const flatSheet = (name, cols, rows, numCols) => {
+      const dt = wb.addWorksheet(name, { views: [{ state: "frozen", ySplit: 1 }] });
+      dt.columns = cols.map(([, wd]) => ({ width: wd }));
+      styleHead(dt.addRow(cols.map(([c]) => c)));
+      for (const v of rows) { const r = dt.addRow(v); numCols.forEach((k) => { r.getCell(k).numFmt = NUM; }); if (v.at(-1) === "negative: check") r.getCell(numCols.at(-1)).fill = RED; }
+      dt.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: cols.length } };
+    };
+    flatSheet("Data (months)", [["Wholesaler", 26], ["Product", 24], ["Product (AR)", 22], ["Format", 8], ["Month", 10], ["Bought in the month (MC)", 11], ["Opening count date", 12], ["Closing count date", 12], ["Days covered", 8], ["Opening stock (MC)", 10], ["Bought count to count (MC)", 11], ["Available (MC)", 10], ["Closing stock (MC)", 10], ["Offtake (MC)", 10], ["Note", 34]], flatM, [6, 10, 11, 12, 13, 14]);
+    flatSheet("Data (weeks)", [["Wholesaler", 26], ["Product", 24], ["Product (AR)", 22], ["Format", 8], ["Month", 10], ["Week", 6], ["Thursday", 11], ["Bought (MC)", 10], ["Count date", 14], ["Stock count (MC)", 10], ["Count before", 11], ["Days", 7], ["Offtake since last count (MC)", 12], ["Note", 22]], flatW, [8, 10, 13]);
+
+    LANG = keep;
+    const buf = await wb.xlsx.writeBuffer();
+    const fname = list.length === 1 ? `WS history - ${list[0].name} - ${today}.xlsx` : `WS history - all wholesalers - ${today}.xlsx`;
+    await S.dl.save({ filename: fname, data: new Blob([buf]) });
+    toast(t("exported"));
+  } catch (err) { LANG = keep; if (err?.code !== "declined") toast(t("err") + (err?.code || err?.message || err)); }
 }
 function loadXLSX() {
   if (window.XLSX) return Promise.resolve(window.XLSX);
